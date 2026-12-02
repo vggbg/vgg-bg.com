@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="bg">
+   <head>
+      <meta charset="utf-8" />
+      <title>vgg-bg.com</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      
+      <link href="https://fonts.googleapis.com/css?family=Arsenal&amp;subset=latin,cyrillic-ext" rel="stylesheet" type="text/css" />
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <!-- Iconify (нужен за X иконата на модалите, както на страницата „Контакт“) -->
+      <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+      <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <!-- <link rel="manifest" href="/manifest.json" /> Временно изключено-->
+
+      <!-- ===== GOOGLE ANALYTICS 4 ===== -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGYBPWV63G"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZGYBPWV63G');
+      </script>
+
+      <style>
+         /* ===== НЕОНОВА АНИМАЦИЯ ЗА WEBMAIL ===== */
+         @keyframes neon-pulse {
+         0% { filter: brightness(1); }
+         100% { filter: brightness(1.3); }
+         }
+         /* ===== ДИНАМИЧЕН ФОН СПОРЕД ВРЕМЕТО (светли blob-ове, както на vggbg.com) ===== */
+         :root {
+         --blob1: rgba(245,158,11,0.18);
+         --blob2: rgba(239,68,68,0.1);
+         --blob3: rgba(16,185,129,0.1);
+         }
+         #weather-bg {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         z-index: 0;
+         overflow: hidden;
+         pointer-events: none;
+         }
+
+         /* .blob е копие 1:1 от страницата за времето */
+         .blob {
+         position: fixed;
+         border-radius: 50%;
+         filter: blur(100px);
+         pointer-events: none;
+         z-index: 0;
+         transition: background 2s ease;
+         }
+         .blob-1 {
+         width: 500px; height: 500px;
+         background: var(--blob1);
+         top: -10%; left: -5%;
+         animation: blob-float-1 18s ease-in-out infinite alternate;
+         }
+         .blob-2 {
+         width: 400px; height: 400px;
+         background: var(--blob2);
+         top: 40%; right: -10%;
+         animation: blob-float-2 22s ease-in-out infinite alternate;
+         }
+         .blob-3 {
+         width: 350px; height: 350px;
+         background: var(--blob3);
+         bottom: -5%; left: 30%;
+         animation: blob-float-3 20s ease-in-out infinite alternate;
+         }
+
+         @keyframes blob-float-1 {
+         0%   { transform: translate(0, 0) scale(1); }
+         100% { transform: translate(80px, 60px) scale(1.15); }
+         }
+         @keyframes blob-float-2 {
+         0%   { transform: translate(0, 0) scale(1); }
+         100% { transform: translate(-60px, -80px) scale(1.1); }
+         }
+         @keyframes blob-float-3 {
+         0%   { transform: translate(0, 0) scale(1); }
+         100% { transform: translate(50px, -40px) scale(1.2); }
+         }
+
+         /* ===== ТЕМИ (промяна на цветовете според времето) ===== */
+         body.theme-clear {
+         --blob1: rgba(251,191,36,0.22);
+         --blob2: rgba(245,158,11,0.14);
+         --blob3: rgba(239,68,68,0.08);
+         }
+         body.theme-cloudy {
+         --blob1: rgba(148,163,184,0.18);
+         --blob2: rgba(100,116,139,0.12);
+         --blob3: rgba(71,85,105,0.08);
+         }
+         body.theme-rain {
+         --blob1: rgba(59,130,246,0.14);
+         --blob2: rgba(100,116,139,0.16);
+         --blob3: rgba(30,64,175,0.1);
+         }
+         body.theme-snow {
+         --blob1: rgba(186,230,253,0.3);
+         --blob2: rgba(125,211,252,0.2);
+         --blob3: rgba(56,189,248,0.12);
+         }
+         body.theme-storm {
+         --blob1: rgba(139,92,246,0.14);
+         --blob2: rgba(59,130,246,0.14);
+         --blob3: rgba(30,41,59,0.08);
+         }
+         body.theme-fog {
+         --blob1: rgba(148,163,184,0.18);
+         --blob2: rgba(100,116,139,0.12);
+         --blob3: rgba(71,85,105,0.08);
+         }
+
+         /* ===== БУТОН ЗА ИЗКЛЮЧВАНЕ НА ФОНА ===== */
+         #toggleBgBtn {
+            position: fixed;
+            bottom: 55px; /* Повдигнат над футъра */
+            left: 15px;
+            z-index: 1001;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: transform 0.2s, background 0.2s;
+         }
+         #toggleBgBtn:hover {
+            transform: scale(1.1);
+            background: #fff;
+         }
+
+         /* ===== ПЛАВАЩ БУТОН ЗА ВРЕМЕТО (над бутона за фона) ===== */
+         #weatherToggleBtn {
+            position: fixed;
+            bottom: 107px; /* 55px + 44px + 8px разстояние над бутона за фона */
+            left: 15px;
+            z-index: 1001;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: transform 0.2s, background 0.2s;
+         }
+         #weatherToggleBtn:hover {
+            transform: scale(1.1);
+            background: #fff;
+         }
+         #weatherToggleBtn.active {
+            background: linear-gradient(135deg, rgba(255,0,255,0.25), rgba(0,255,255,0.25));
+            border-color: #ff00ff;
+         }
+
+         body:before,
+         body:after {
+         content: "";
+         position: fixed;
+         left: 0;
+         width: 100%;
+         height: 10px;
+         -webkit-box-shadow: 0px 0px 10px #424242;
+         -moz-box-shadow: 0px 0px 10px #424242;
+         box-shadow: 0px 0px 10px rgba(66, 66, 66, 0.5);
+         z-index: 100;
+         }
+         body:before {
+         top: -10px;
+         }
+         body:after {
+         bottom: -10px;
+         }
+         body {
+         font-family: "Arsenal", sans-serif;
+         font-size: 100.01%;
+         color: #424242;
+         background-color: #ffffff;
+         display: flex;
+         flex-direction: column;
+         justify-content: flex-start;
+         align-items: center;
+         min-height: 100vh;
+         margin: 0;
+         padding-top: 80px;
+         padding-bottom: 70px;
+         position: relative;
+         }
+         .logo-container {
+         margin-bottom: 30px;
+         text-align: center;
+         position: relative;
+         z-index: 1;
+         }
+         .login-container {
+         background-color: rgba(255, 255, 255, 0.92);
+         padding: 30px;
+         border-radius: 6px;
+         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+         transition: box-shadow 0.3s ease-in-out;
+         width: 300px;
+         max-width: 92vw;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         position: relative;
+         z-index: 1;
+         backdrop-filter: blur(10px);
+         -webkit-backdrop-filter: blur(10px);
+         }
+         .login-container:hover {
+         box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+         }
+         .login td {
+         padding: 8px;
+         }
+         .login input[type="text"],
+         .login input[type="password"] {
+         width: 100%;
+         padding: 8px 10px;
+         border: 2px solid #e0e0e0;
+         border-radius: 6px;
+         box-sizing: border-box;
+         font-size: 14px;
+         font-family: "Arsenal", sans-serif;
+         transition: border-color 0.3s, box-shadow 0.3s;
+         outline: none;
+         background: rgba(250, 250, 250, 0.9);
+         }
+         .login input[type="text"]:focus,
+         .login input[type="password"]:focus {
+         border-color: #ff00ff;
+         box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2), 0 0 15px rgba(255, 0, 255, 0.15);
+         background: #ffffff;
+         outline: none;
+         }
+         .input-button,
+         #check-weather {
+         padding: 10px 20px;
+         border: none;
+         border-radius: 6px;
+         cursor: pointer;
+         font-size: 12px;
+         font-weight: normal;
+         text-transform: uppercase;
+         background: linear-gradient(135deg, #ff00ff, #00ffff);
+         color: white;
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px rgba(255, 0, 255, 0.6);
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+         width: 100%;
+         margin-top: 10px;
+         font-family: "Arsenal", sans-serif;
+         letter-spacing: 0.5px;
+         }
+         .input-button:hover,
+         #check-weather:hover {
+         transform: scale(1.03);
+         box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 255, 0.5);
+         }
+         .input-button:active,
+         #check-weather:active {
+         transform: scale(0.95);
+         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 0 8px rgba(255, 153, 0, 0.6);
+         }
+         #location-input {
+         width: 90%;
+         padding: 8px 10px;
+         margin-top: 10px;
+         border: 2px solid #e0e0e0;
+         border-radius: 6px;
+         font-size: 14px;
+         font-family: "Arsenal", sans-serif;
+         transition: border-color 0.3s, box-shadow 0.3s;
+         outline: none;
+         background: rgba(255,255,255,0.8);
+         }
+         #location-input:focus {
+         border-color: #ff00ff;
+         box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2), 0 0 15px rgba(255, 0, 255, 0.15);
+         background: #ffffff;
+         outline: none;
+         }
+         /* ===== МОДАЛ ЗА КОНТАКТНА ФОРМА И ЧАТ ===== */
+         /* Ключово: тази страница няма глобален reset (* { box-sizing: border-box }),
+            затова го приложаваме само в модалите – иначе max-height: 92vh не включва
+            падинга и на ниски екрани модалът прелива. */
+         .modal,
+         .modal * {
+         box-sizing: border-box;
+         }
+         .modal-overlay {
+         display: none;
+         position: fixed;
+         inset: 0;
+         background: rgba(0,0,0,0.35);
+         backdrop-filter: blur(4px);
+         -webkit-backdrop-filter: blur(4px);
+         justify-content: center;
+         align-items: center;
+         z-index: 9999;
+         padding: 16px;
+         }
+         .modal-overlay.active { display: flex; }
+         .modal {
+         position: relative; /* нужно за абсолютно позиционирания X бутон */
+         display: flex;
+         flex-direction: column;
+         background: #fff;
+         max-width: 520px;
+         width: 100%;
+         border-radius: 28px;
+         padding: 24px 24px 28px;
+         box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+         animation: modalFade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+         max-height: 92vh;
+         overflow: hidden; /* модалът не скролва → X бутонът никога не изчезва; скролва само съдържанието отвътре */
+         }
+         @keyframes modalFade {
+         from { opacity: 0; transform: scale(0.94) translateY(8px); }
+         to { opacity: 1; transform: scale(1) translateY(0); }
+         }
+         .modal.contact-modal {
+         max-width: 750px;
+         padding: 18px 22px 20px;
+         }
+         .contact-modal h2 { margin-bottom: 10px; padding-right: 44px; }
+         .modal h2 {
+         flex-shrink: 0; /* заглавието + X остават видими винаги */
+         margin-top: 0; /* без глобален reset h2 взима UA отместване отгоре (~19px) */
+         font-size: 1.4rem;
+         font-weight: 600;
+         margin-bottom: 20px;
+         color: #1e2b37;
+         text-align: left;
+         font-family: "Arsenal", sans-serif;
+         }
+         /* ===== БУТОН X (ЗАТВАРЯНЕ) ===== */
+         .modal-close {
+         position: absolute;
+         top: 14px;
+         right: 14px;
+         width: 36px;
+         height: 36px;
+         border-radius: 50%;
+         border: none;
+         background: #fafaf9;
+         color: #78716c;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         cursor: pointer;
+         transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+         z-index: 5;
+         padding: 0;
+         line-height: 0;
+         }
+         .modal-close iconify-icon {
+         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+         display: block;
+         }
+         .modal-close:hover {
+         background: #fee2e2;
+         color: #dc2626;
+         box-shadow: 0 2px 10px rgba(220, 38, 38, 0.15);
+         }
+         .modal-close:hover iconify-icon {
+         transform: rotate(90deg);
+         }
+         .modal-close:active {
+         transform: scale(0.94);
+         }
+         .modal-close:focus-visible {
+         outline: 2px solid #f59e0b;
+         outline-offset: 2px;
+         }
+         /* ===== LOADING SKELETON ЗА КОНТАКТНАТА ФОРМА ===== */
+         .iframe-wrap {
+         position: relative;
+         width: 100%;
+         height: 430px;
+         flex: 0 1 auto; /* свива се, ако височината на екрана не стига */
+         min-height: 0;
+         border-radius: 12px;
+         overflow: hidden;
+         background: #fafaf9;
+         }
+         .iframe-loader {
+         position: absolute;
+         inset: 0;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         gap: 14px;
+         background: #fafaf9;
+         z-index: 2;
+         transition: opacity 0.4s ease, visibility 0.4s ease;
+         color: #a8a29e;
+         font-size: 14px;
+         }
+         .iframe-loader.hidden {
+         opacity: 0;
+         visibility: hidden;
+         pointer-events: none;
+         }
+         .spinner {
+         width: 38px;
+         height: 38px;
+         border: 3px solid #fde68a;
+         border-top-color: #f59e0b;
+         border-radius: 50%;
+         animation: spin 0.8s linear infinite;
+         }
+         @keyframes spin { to { transform: rotate(360deg); } }
+         .iframe-wrap iframe {
+         width: 100%;
+         height: 100%;
+         border: none;
+         border-radius: 12px;
+         background: #fff;
+         display: block;
+         opacity: 0;
+         transition: opacity 0.5s ease 0.1s;
+         }
+         .iframe-wrap iframe.loaded { opacity: 1; }
+         /* ===== ЧАТ/КОМЕНТАРИ ЗОНА: 615px по подразбиране, свива се на ниски екрани ===== */
+         .chat-body {
+         width: 100%;
+         flex: 0 1 615px;
+         min-height: 0;
+         overflow: hidden;
+         border-radius: 12px;
+         line-height: 0;
+         background: #fff;
+         }
+         .chat-body iframe {
+         width: 100%;
+         height: 100%;
+         border: none;
+         display: block;
+         background: #fff;
+         }
+         .footer {
+         position: fixed;
+         left: 0;
+         bottom: 0;
+         width: 100%;
+         height: 40px;
+         background-color: rgba(248, 249, 250, 0.92);
+         font-family: "Arsenal", sans-serif;
+         font-size: 14px;
+         color: #424242;
+         text-align: center;
+         padding-top: 10px;
+         border-top: 1px solid #dee2e6;
+         box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+         padding: 10px 0;
+         z-index: 99;
+         backdrop-filter: blur(10px);
+         -webkit-backdrop-filter: blur(10px);
+         }
+         .footer a, .footer span.link-like {
+         color: #007bff;
+         text-decoration: none;
+         margin: 0 10px;
+         cursor: pointer;
+         }
+         .footer a:hover, .footer span.link-like:hover {
+         text-decoration: underline;
+         }
+         .email-label,
+         .password-label {
+         color: #424242;
+         }
+         .red-star {
+         color: red;
+         }
+         .statcounter {
+         display: none;
+         }
+         #weather-widget {
+         position: fixed;
+         background-color: rgba(255, 255, 255, 0.92);
+         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+         border-radius: 8px;
+         padding: 15px;
+         cursor: move;
+         resize: both;
+         overflow: hidden;
+         transition: box-shadow 0.3s ease-in-out;
+         z-index: 100;
+         backdrop-filter: blur(10px);
+         -webkit-backdrop-filter: blur(10px);
+         }
+         #weather-widget:hover {
+         box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+         }
+         #weather-widget #weather-content {
+         text-align: center;
+         position: relative;
+         }
+         #weather-widget #close-widget {
+         position: absolute;
+         top: 5px;
+         right: 5px;
+         border: none;
+         background-color: transparent;
+         cursor: pointer;
+         font-size: 18px;
+         }
+         #weather-widget #weather-animation {
+         font-size: 50px;
+         width: 150px;
+         height: auto;
+         margin: 10px auto;
+         }
+         #weather-widget h3 {
+         margin: 5px 0;
+         font-size: 18px;
+         color: #333;
+         }
+         #weather-widget p {
+         margin: 5px 0;
+         font-size: 14px;
+         color: #555;
+         }
+
+/* ===== АНИМИРАНИ ИКОНИ ЗА ВРЕМЕТО (CSS, като тези на Open-Meteo) ===== */
+         .wicon {
+         position: relative;
+         width: 72px;
+         height: 72px;
+         margin: 0 auto; /* центриране – тук контейнерът не е flex като на vggbg.com */
+         }
+
+         /* Слънце с въртящи се лъчи */
+         .wi-sun {
+         position: absolute;
+         top: 16px; left: 18px;
+         width: 36px; height: 36px;
+         border-radius: 50%;
+         background: radial-gradient(circle at 35% 35%, #fef08a, #fbbf24 60%, #f59e0b);
+         box-shadow: 0 0 16px rgba(245,158,11,0.45), 0 0 34px rgba(245,158,11,0.18);
+         animation: wi-breathe 4s ease-in-out infinite;
+         }
+         .wi-sun-sm {
+         top: 8px; left: 30px;
+         width: 26px; height: 26px;
+         animation-duration: 5s;
+         }
+         .wi-rays {
+         position: absolute;
+         top: 6px; left: 8px;
+         width: 56px; height: 56px;
+         border-radius: 50%;
+         background: repeating-conic-gradient(rgba(245,158,11,0.9) 0deg 5deg, transparent 5deg 30deg);
+         -webkit-mask: radial-gradient(closest-side, transparent 66%, #000 74%, #000 86%, transparent 94%);
+         mask: radial-gradient(closest-side, transparent 66%, #000 74%, #000 86%, transparent 94%);
+         animation: wi-spin 24s linear infinite;
+         }
+
+         /* Луна и звезди */
+         .wi-moon {
+         position: absolute;
+         top: 14px; left: 19px;
+         width: 34px; height: 34px;
+         border-radius: 50%;
+         background: radial-gradient(circle at 35% 35%, #e2e8f0 0%, #94a3b8 60%, #64748b);
+         box-shadow: 0 0 16px rgba(148,163,184,0.5), 0 0 32px rgba(100,116,139,0.2);
+         animation: wi-glow 5s ease-in-out infinite;
+         }
+         .wi-moon::before {
+         content: '';
+         position: absolute;
+         top: 5px; left: 8px;
+         width: 10px; height: 10px;
+         background: rgba(71,85,105,0.2);
+         border-radius: 50%;
+         }
+         .wi-moon::after {
+         content: '';
+         position: absolute;
+         bottom: 6px; right: 5px;
+         width: 6px; height: 6px;
+         background: rgba(71,85,105,0.15);
+         border-radius: 50%;
+         }
+         .wi-moon-sm {
+         top: 8px; left: 30px;
+         width: 26px; height: 26px;
+         }
+         .wi-star {
+         position: absolute;
+         width: 3px; height: 3px;
+         background: #64748b;
+         border-radius: 50%;
+         animation: wi-twinkle 3s ease-in-out infinite;
+         }
+
+         /* Облаци */
+         .wi-cloud {
+         position: absolute;
+         top: 32px; left: 13px;
+         width: 46px; height: 17px;
+         background: #94a3b8;
+         border-radius: 9px;
+         animation: wi-drift 5s ease-in-out infinite alternate;
+         }
+         .wi-cloud::before {
+         content: '';
+         position: absolute;
+         width: 20px; height: 20px;
+         background: inherit;
+         border-radius: 50%;
+         top: -10px; left: 8px;
+         }
+         .wi-cloud::after {
+         content: '';
+         position: absolute;
+         width: 14px; height: 14px;
+         background: inherit;
+         border-radius: 50%;
+         top: -6px; left: 23px;
+         }
+         .wi-cloud-dark { background: #64748b; }
+         .wi-front { top: 32px; left: 8px; z-index: 2; }
+
+         /* Валежи */
+         .wi-precip {
+         position: absolute;
+         top: 44px; left: 0;
+         width: 72px; height: 26px;
+         overflow: hidden;
+         }
+         .wi-drop {
+         position: absolute;
+         top: 0;
+         width: 2px; height: 9px;
+         background: linear-gradient(to bottom, transparent, rgba(59,130,246,0.75));
+         border-radius: 0 0 2px 2px;
+         animation: wi-fall 0.7s linear infinite;
+         }
+         .wi-flake {
+         position: absolute;
+         top: 0;
+         width: 4px; height: 4px;
+         background: rgba(100,116,139,0.85);
+         border-radius: 50%;
+         animation: wi-snowfall 2.4s linear infinite;
+         }
+
+         /* Мълния */
+         .wi-bolt {
+         position: absolute;
+         top: 42px; right: 14px;
+         width: 14px; height: 24px;
+         opacity: 0;
+         animation: wi-flash 3.5s ease infinite;
+         }
+
+         /* Мъгла */
+         .wi-fogbar {
+         position: absolute;
+         left: 8px;
+         width: 56px; height: 6px;
+         background: rgba(100,116,139,0.35);
+         border-radius: 3px;
+         animation: wi-fogmove 5s ease-in-out infinite alternate;
+         }
+
+         /* Анимации на иконите */
+         @keyframes wi-spin { to { transform: rotate(360deg); } }
+         @keyframes wi-breathe {
+         0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(245,158,11,0.45), 0 0 34px rgba(245,158,11,0.18); }
+         50%      { transform: scale(1.07); box-shadow: 0 0 22px rgba(245,158,11,0.6), 0 0 48px rgba(245,158,11,0.28); }
+         }
+         @keyframes wi-glow {
+         0%, 100% { box-shadow: 0 0 16px rgba(148,163,184,0.5), 0 0 32px rgba(100,116,139,0.2); }
+         50%      { box-shadow: 0 0 24px rgba(148,163,184,0.65), 0 0 46px rgba(100,116,139,0.3); }
+         }
+         @keyframes wi-twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.8; } }
+         @keyframes wi-drift { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+         @keyframes wi-fall {
+         0%   { transform: translateY(-6px); opacity: 0; }
+         20%  { opacity: 1; }
+         100% { transform: translateY(30px); opacity: 0; }
+         }
+         @keyframes wi-snowfall {
+         0%   { transform: translate(0, -6px); opacity: 0; }
+         15%  { opacity: 0.9; }
+         100% { transform: translate(5px, 28px); opacity: 0; }
+         }
+         @keyframes wi-flash {
+         0%, 86%, 92%, 100% { opacity: 0; }
+         88%, 90% { opacity: 1; }
+         }
+         @keyframes wi-fogmove {
+         from { transform: translateX(-5px); opacity: 0.5; }
+         to   { transform: translateX(5px); opacity: 0.9; }
+         }
+         @media (max-width: 768px) {
+         body {
+         padding-top: 40px;
+         padding-bottom: 80px;
+         }
+         .login-container {
+         padding: 20px;
+         width: 280px;
+         }
+         .login input[type="text"],
+         .login input[type="password"] {
+         font-size: 16px;
+         padding: 10px;
+         }
+         .input-button,
+         #check-weather {
+         padding: 12px 20px;
+         font-size: 13px;
+         min-height: 44px;
+         }
+         #location-input {
+         font-size: 16px;
+         padding: 10px;
+         }
+         #weather-widget {
+         width: 260px !important;
+         max-width: 90vw !important;
+         padding: 12px !important;
+         }
+         #weather-widget h3 {
+         font-size: 16px !important;
+         }
+         #weather-widget #weather-animation {
+         font-size: 40px !important;
+         width: auto !important;
+         }
+         #weather-widget p {
+         font-size: 13px !important;
+         }
+         #weather-widget #close-widget {
+         font-size: 20px !important;
+         padding: 4px !important;
+         min-width: 36px !important;
+         min-height: 36px !important;
+         }
+         .footer {
+         font-size: 12px;
+         height: auto;
+         padding: 8px 5px;
+         }
+         .footer a, .footer span.link-like {
+         margin: 0 5px;
+         }
+         .modal.contact-modal {
+         max-width: 95%;
+         margin: 10px;
+         }
+         .iframe-wrap {
+         height: 500px;
+         }
+         .modal h2 {
+         font-size: 1.2rem;
+         }
+         .modal-close {
+         top: 10px;
+         right: 10px;
+         width: 32px;
+         height: 32px;
+         }
+         }
+         @media (max-width: 400px) {
+         .login-container {
+         padding: 15px;
+         width: 240px;
+         }
+         #weather-widget {
+         width: 220px !important;
+         padding: 10px !important;
+         }
+         #weather-widget h3 {
+         font-size: 14px !important;
+         }
+         #weather-widget #weather-animation {
+         font-size: 35px !important;
+         }
+         .iframe-wrap {
+         height: 420px;
+         }
+         }
+      </style>
+   <script data-cfasync="false" nonce="313fae44-e068-4b7f-a7d4-7ecfa2008e65">try{(function(w,d){!function(kP,kQ,kR,kS){if(kP.zaraz)console.error("zaraz is loaded twice");else{kP[kR]=kP[kR]||{};kP[kR].executed=[];kP.zaraz={deferred:[],listeners:[]};kP.zaraz._v="20";kP.zaraz._n="313fae44-e068-4b7f-a7d4-7ecfa2008e65";kP.zaraz.q=[];kP.zaraz._f=function(kT){return async function(){var kU=Array.prototype.slice.call(arguments);kP.zaraz.q.push({m:kT,a:kU})}};for(const kV of["track","set","debug"])kP.zaraz[kV]=kP.zaraz._f(kV);kP.zaraz.init=()=>{var kW=kQ.getElementsByTagName(kS)[0],kX=kQ.createElement(kS),kY=kQ.getElementsByTagName("title")[0];kY&&(kP[kR].t=kQ.getElementsByTagName("title")[0].text);kP[kR].x=Math.random();kP[kR].w=kP.screen.width;kP[kR].h=kP.screen.height;kP[kR].j=kP.innerHeight;kP[kR].e=kP.innerWidth;kP[kR].l=kP.location.href;kP[kR].r=kQ.referrer;kP[kR].k=kP.screen.colorDepth;kP[kR].n=kQ.characterSet;kP[kR].o=(new Date).getTimezoneOffset();if(kP.dataLayer)for(const kZ of Object.entries(Object.entries(dataLayer).reduce((k$,la)=>({...k$[1],...la[1]}),{})))zaraz.set(kZ[0],kZ[1],{scope:"page"});kP[kR].q=[];for(;kP.zaraz.q.length;){const lb=kP.zaraz.q.shift();kP[kR].q.push(lb)}kX.defer=!0;for(const lc of[localStorage,sessionStorage])Object.keys(lc||{}).filter(le=>le.startsWith("_zaraz_")).forEach(ld=>{try{kP[kR]["z_"+ld.slice(7)]=JSON.parse(lc.getItem(ld))}catch{kP[kR]["z_"+ld.slice(7)]=lc.getItem(ld)}});kX.referrerPolicy="origin";kX.src="/cdn-cgi/zaraz/s.js?z="+btoa(encodeURIComponent(JSON.stringify(kP[kR])));kW.parentNode.insertBefore(kX,kW)};["complete","interactive"].includes(kQ.readyState)?zaraz.init():kP.addEventListener("DOMContentLoaded",zaraz.init)}}(w,d,"zarazData","script");window.zaraz._p=async kH=>new Promise(kI=>{if(kH){kH.e&&kH.e.forEach(kJ=>{try{const kK=d.querySelector("script[nonce]"),kL=kK?.nonce||kK?.getAttribute("nonce"),kM=d.createElement("script");kL&&(kM.nonce=kL);kM.innerHTML=kJ;kM.onload=()=>{d.head.removeChild(kM)};d.head.appendChild(kM)}catch(kN){console.error(`Error executing script: ${kJ}\n`,kN)}});Promise.allSettled((kH.f||[]).map(kO=>fetch(kO[0],kO[1])))}kI()});zaraz._p({"e":["(function(w,d){})(window,document)"]});})(window,document)}catch(e){throw fetch("/cdn-cgi/zaraz/t"),e;};</script><script data-cfasync="false" nonce="fe461b24-94e9-420e-8a36-45db31112c05">try{(function(w,d){!function(j,k,l,m){if(j.zaraz)console.error("zaraz is loaded twice");else{j[l]=j[l]||{};j[l].executed=[];j.zaraz={deferred:[],listeners:[]};j.zaraz._v="20";j.zaraz._n="fe461b24-94e9-420e-8a36-45db31112c05";j.zaraz.q=[];j.zaraz._f=function(n){return async function(){var o=Array.prototype.slice.call(arguments);j.zaraz.q.push({m:n,a:o})}};for(const p of["track","set","debug"])j.zaraz[p]=j.zaraz._f(p);j.zaraz.init=()=>{var q=k.getElementsByTagName(m)[0],r=k.createElement(m),s=k.getElementsByTagName("title")[0];s&&(j[l].t=k.getElementsByTagName("title")[0].text);j[l].x=Math.random();j[l].w=j.screen.width;j[l].h=j.screen.height;j[l].j=j.innerHeight;j[l].e=j.innerWidth;j[l].l=j.location.href;j[l].r=k.referrer;j[l].k=j.screen.colorDepth;j[l].n=k.characterSet;j[l].o=(new Date).getTimezoneOffset();if(j.dataLayer)for(const t of Object.entries(Object.entries(dataLayer).reduce((u,v)=>({...u[1],...v[1]}),{})))zaraz.set(t[0],t[1],{scope:"page"});j[l].q=[];for(;j.zaraz.q.length;){const w=j.zaraz.q.shift();j[l].q.push(w)}r.defer=!0;for(const x of[localStorage,sessionStorage])Object.keys(x||{}).filter(z=>z.startsWith("_zaraz_")).forEach(y=>{try{j[l]["z_"+y.slice(7)]=JSON.parse(x.getItem(y))}catch{j[l]["z_"+y.slice(7)]=x.getItem(y)}});r.referrerPolicy="origin";r.src="/cdn-cgi/zaraz/s.js?z="+btoa(encodeURIComponent(JSON.stringify(j[l])));q.parentNode.insertBefore(r,q)};["complete","interactive"].includes(k.readyState)?zaraz.init():j.addEventListener("DOMContentLoaded",zaraz.init)}}(w,d,"zarazData","script");window.zaraz._p=async B=>new Promise(C=>{if(B){B.e&&B.e.forEach(D=>{try{const E=d.querySelector("script[nonce]"),F=E?.nonce||E?.getAttribute("nonce"),G=d.createElement("script");F&&(G.nonce=F);G.innerHTML=D;G.onload=()=>{d.head.removeChild(G)};d.head.appendChild(G)}catch(H){console.error(`Error executing script: ${D}\n`,H)}});Promise.allSettled((B.f||[]).map(I=>fetch(I[0],I[1])))}C()});zaraz._p({"e":["(function(w,d){})(window,document)"]});})(window,document)}catch(e){throw fetch("/cdn-cgi/zaraz/t"),e;};</script></head>
+   <body class="theme-clear">
+      <!-- ===== БУТОН ЗА ФОН ===== -->
+      <button id="toggleBgBtn" title="Включи/Изключи фоновия ефект">⚒️</button>
+
+      <!-- ===== ПЛАВАЩ БУТОН ЗА ВРЕМЕТО ===== -->
+      <button id="weatherToggleBtn" title="Покажи времето">☀️</button>
+
+      <!-- ===== ФОНОВИ ЕЛЕМЕНТИ: динамичен фон според времето (както на vggbg.com) ===== -->
+      <div id="weather-bg">
+         <div class="blob blob-1"></div>
+         <div class="blob blob-2"></div>
+         <div class="blob blob-3"></div>
+      </div>
+      
+      <!-- ===== МОДАЛ ЗА КОНТАКТНА ФОРМА ===== -->
+      <div class="modal-overlay" id="contactModal">
+         <div class="modal contact-modal">
+            <button class="modal-close" onclick="closeContactModal()" aria-label="Затвори" title="Затвори">
+               <iconify-icon icon="lucide:x" width="18" height="18"></iconify-icon>
+            </button>
+            <h2>Формуляр за Контакт</h2>
+            <!-- Собствената форма (Vercel). Началната височина е 430px; при зареждане формата сама
+                 изпраща точната си височина (cfw:resize) и iframe зоната се преоразмерява –
+                 без излишно празно място отдолу. -->
+            <div class="iframe-wrap">
+               <div class="iframe-loader" id="contactLoader">
+                  <div class="spinner"></div>
+                  <span>Зареждане на формуляра…</span>
+               </div>
+               <iframe id="contactIframe" src="about:blank" title="Формуляр за контакт"></iframe>
+            </div>
+         </div>
+      </div>
+
+      <!-- ===== МОДАЛ ЗА ЧАТ (НОВ) ===== -->
+      <div class="modal-overlay" id="chatModal">
+         <div class="modal contact-modal">
+            <button class="modal-close" onclick="closeChatModal()" aria-label="Затвори" title="Затвори">
+               <iconify-icon icon="lucide:x" width="18" height="18"></iconify-icon>
+            </button>
+            <h2 style="margin-bottom: 0px; padding-right: 44px;">Чат</h2>
+            
+            <div class="chat-body">
+                <iframe id="chatIframe" src="about:blank" title="Чат" allow="clipboard-write"></iframe>
+            </div>
+            
+
+         </div>
+      </div>
+      
+      <!-- ===== ОСТАНАЛОТО СЪДЪРЖАНИЕ ===== -->
+      <div class="logo-container">
+         <div style="font-family: 'Arsenal', sans-serif; font-size: clamp(36px, 7vw, 52px); font-weight: bold; background: linear-gradient(135deg, #ff00ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.2); letter-spacing: 3px; animation: neon-pulse 3s ease-in-out infinite alternate;">
+            Електронна Поща
+         </div>
+      </div>
+      <div class="login-container">
+         <form action="https://server133.web-hosting.com:2096/login" method="post">
+            <input name="login_theme" type="hidden" value="cpanel" />
+            <table class="login" border="0" cellspacing="0" cellpadding="0">
+               <tbody style="text-align: left;">
+                  <tr>
+                     <td class="login_lines"><span class="email-label">имейл:</span><span class="red-star">*</span></td>
+                     <td class="login_lines"><input id="user" name="user" size="24" type="text" tabindex="1" /></td>
+                  </tr>
+                  <tr class="row2">
+                     <td class="login_lines"><span class="password-label">парола:</span><span class="red-star">*</span></td>
+                     <td class="login_lines"><input id="pass" name="pass" size="24" type="password" tabindex="2" /></td>
+                  </tr>
+                  <tr>
+                     <td style="text-align: center;" colspan="2"><input id="login" class="input-button" type="submit" value="вход" tabindex="3" /></td>
+                  </tr>
+               </tbody>
+            </table>
+            <input name="goto_uri" type="hidden" value="/?login_theme=cpanel" />
+         </form>
+      </div>
+      
+      <script type="text/javascript">
+         // ===== Open-Meteo – същият източник като уиджета на vggbg.com =====
+         const WEATHER_API = 'https://api.open-meteo.com/v1/forecast';
+         const GEO_API     = 'https://geocoding-api.open-meteo.com/v1/search';
+         const REVERSE_API = 'https://nominatim.openstreetmap.org/reverse';
+         const defaultLat  = 42.6975;  // София
+         const defaultLon  = 23.3242;
+         let lastQuery = { lat: defaultLat, lon: defaultLon, name: 'София' };
+
+         const weatherBtn = document.getElementById("weatherToggleBtn");
+
+         let widget = null;           // панелът се създава чак при първо отваряне
+         let weatherStarted = false;  // дали първото зареждане вече е станало
+         let weatherTimer = null;     // периодично обновяване
+
+         let isDragging = false;
+         let dragOffsetX = 0;
+         let dragOffsetY = 0;
+         let touchOffsetX = 0, touchOffsetY = 0;
+         let isTouchDragging = false;
+         let widgetUserMoved = false; // дали потребител вече е местил панела ръчно
+
+// ===== АНИМИРАНИ CSS ИКОНИ (стил Open-Meteo) =====
+         function wiSun() {
+             return '<div class="wicon"><div class="wi-rays"></div><div class="wi-sun"></div></div>';
+         }
+
+         function wiStars(n, maxY) {
+             let s = '';
+             for (let i = 0; i < n; i++) {
+                 s += '<div class="wi-star" style="top:' + (5 + Math.random() * maxY).toFixed(0) +
+                     'px;left:' + (10 + Math.random() * 50).toFixed(0) + 'px;animation-delay:' +
+                     (Math.random() * 2.5).toFixed(2) + 's;"></div>';
+             }
+             return s;
+         }
+
+         function wiMoon() {
+             return '<div class="wicon"><div class="wi-moon"></div>' + wiStars(5, 24) + '</div>';
+         }
+
+         function wiCloud() {
+             return '<div class="wicon"><div class="wi-cloud"></div></div>';
+         }
+
+         function wiPartlyDay() {
+             return '<div class="wicon"><div class="wi-sun wi-sun-sm"></div><div class="wi-cloud wi-front"></div></div>';
+         }
+
+         function wiPartlyNight() {
+             return '<div class="wicon"><div class="wi-moon wi-moon-sm"></div>' + wiStars(3, 16) + '<div class="wi-cloud wi-front"></div></div>';
+         }
+
+         function wiFog() {
+             return '<div class="wicon">' +
+                 '<div class="wi-fogbar" style="top:24px;"></div>' +
+                 '<div class="wi-fogbar" style="top:36px;animation-delay:0.7s;"></div>' +
+                 '<div class="wi-fogbar" style="top:48px;animation-delay:1.4s;"></div>' +
+                 '</div>';
+         }
+
+         function wiDrops(n, firstLeft) {
+             let drops = '';
+             for (let i = 0; i < n; i++) {
+                 drops += '<div class="wi-drop" style="left:' + (firstLeft + i * 11) + 'px;animation-delay:' +
+                     (Math.random() * 0.7).toFixed(2) + 's;animation-duration:' +
+                     (0.55 + Math.random() * 0.35).toFixed(2) + 's;"></div>';
+             }
+             return '<div class="wi-precip">' + drops + '</div>';
+         }
+
+         function wiRain() {
+             return '<div class="wicon"><div class="wi-cloud wi-cloud-dark"></div>' + wiDrops(4, 16) + '</div>';
+         }
+
+         function wiSnow() {
+             let flakes = '';
+             for (let i = 0; i < 6; i++) {
+                 flakes += '<div class="wi-flake" style="left:' + (16 + i * 7) + 'px;animation-delay:' +
+                     (Math.random() * 2.4).toFixed(2) + 's;animation-duration:' +
+                     (1.8 + Math.random() * 1.2).toFixed(2) + 's;"></div>';
+             }
+             return '<div class="wicon"><div class="wi-cloud"></div><div class="wi-precip">' + flakes + '</div></div>';
+         }
+
+         function wiStorm() {
+             return '<div class="wicon"><div class="wi-cloud wi-cloud-dark"></div>' + wiDrops(3, 14) +
+                 '<svg class="wi-bolt" viewBox="0 0 20 32"><path d="M11 0L3 14h6L6 32l11-18h-6z" fill="#d97706"/></svg>' +
+                 '</div>';
+         }
+
+         // Кратко описание на текущото време (WMO код -> 1-2 думи)
+         function weatherText(code, isDay) {
+             const map = {
+                 0:  isDay ? 'Слънчево' : 'Ясно',
+                 1:  isDay ? 'Предимно слънчево' : 'Предимно ясно',
+                 2:  'Променлива облачност',
+                 3:  'Облачно',
+                 45: 'Мъгла',
+                 48: 'Ледена мъгла',
+                 51: 'Слаб ръмеж',
+                 53: 'Ръмеж',
+                 55: 'Силен ръмеж',
+                 56: 'Леден ръмеж',
+                 57: 'Силен леден ръмеж',
+                 61: 'Слаб дъжд',
+                 63: 'Дъжд',
+                 65: 'Силен дъжд',
+                 66: 'Леден дъжд',
+                 67: 'Силен леден дъжд',
+                 71: 'Слаб сняг',
+                 73: 'Сняг',
+                 75: 'Силен сняг',
+                 77: 'Снежни зърна',
+                 80: 'Краткотрайни дъждове',
+                 81: 'Дъждове',
+                 82: 'Силни дъждове',
+                 85: 'Снеговалежи',
+                 86: 'Силни снеговалежи',
+                 95: 'Гръмотевична буря',
+                 96: 'Буря с град',
+                 99: 'Буря със силен град'
+             };
+             return map[code] || '—';
+         }
+         // WMO код -> анимирана икона (същите граници като темите в myweather.js)
+         function buildWeatherIcon(code, isDay) {
+             if (code === 0) return isDay ? wiSun() : wiMoon();
+             if (code === 1 || code === 2) return isDay ? wiPartlyDay() : wiPartlyNight();
+             if (code === 3) return wiCloud();
+             if (code === 45 || code === 48) return wiFog();
+             if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return wiRain();
+             if ((code >= 71 && code <= 77) || code === 85 || code === 86) return wiSnow();
+             if (code >= 95) return wiStorm();
+             return wiCloud();
+         }
+         function isWeatherVisible() {
+             return widget && widget.style.display !== "none";
+         }
+
+         function positionWidget() {
+             // Панелът се отваря точно над самия бутон за времето (долу вляво)
+             const btnRect = weatherBtn.getBoundingClientRect();
+             const gap = 8; // разстояние между панела и бутона
+
+             widget.style.left = Math.round(btnRect.left) + "px";
+             widget.style.top = "auto";
+             widget.style.bottom = Math.round(window.innerHeight - btnRect.top + gap) + "px";
+             widget.style.transform = "none";
+
+             // Да не излиза от горния край на екрана на по-малки монитори
+             widget.style.maxHeight = Math.max(200, Math.round(btnRect.top - gap * 2)) + "px";
+         }
+
+         function createWeatherWidget() {
+             const isMobile = window.innerWidth <= 768;
+             const widgetWidth = isMobile ? 260 : 170;
+
+             widget = document.createElement("div");
+             widget.id = "weather-widget";
+
+             widget.style.width = widgetWidth + "px";
+             widget.style.backgroundColor = "rgba(255, 255, 255, 0.92)";
+             widget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.2)";
+             widget.style.borderRadius = "8px";
+             widget.style.padding = isMobile ? "12px" : "15px";
+             widget.style.cursor = "move";
+             widget.style.resize = "both";
+             widget.style.overflow = "hidden";
+             widget.style.transition = "box-shadow 0.3s ease-in-out";
+             widget.style.position = "fixed";
+             widget.style.maxWidth = "90vw";
+             widget.style.maxHeight = "80vh";
+             widget.style.overflowY = "auto";
+             widget.style.zIndex = "100";
+             widget.style.backdropFilter = "blur(10px)";
+             widget.style.webkitBackdropFilter = "blur(10px)";
+
+             widget.addEventListener("mouseover", () => {
+                 widget.style.boxShadow = "0 0 20px rgba(0, 0, 0, 0.3)";
+             });
+             widget.addEventListener("mouseout", () => {
+                 widget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.2)";
+             });
+
+             widget.innerHTML = `
+                 <div id="weather-content" style="text-align: center; position: relative;">
+                     <button id="close-widget" style="position: absolute; top: 5px; right: 5px; border: none; background-color: transparent; cursor: pointer; font-size: 18px;">&#10005;</button>
+                     <h3 id="city" style="margin: 5px 0; color: #333;">Зареждане...</h3>
+                     <p id="temperature" style="margin: 5px 0; color: #555;"></p>
+                     <div id="weather-desc" style="margin: 2px 0 0; font-size: 14px; color: #777;"></div>
+                     <div id="weather-animation" style="font-size: 50px; width: 150px; height: auto; margin: 10px auto;"></div>
+                     <input id="location-input" type="text" placeholder="Въведи град" />
+                     <button id="check-weather">Провери времето</button>
+                 </div>
+             `;
+
+             document.body.appendChild(widget);
+
+             // Първоначално позициониране – над бутона за времето
+             positionWidget();
+
+             // ✕ скрива панела (не го изтрива – после се отваря отново с ☀️)
+             widget.querySelector("#close-widget").addEventListener("click", hideWeather);
+
+             widget.querySelector("#check-weather").addEventListener("click", () => {
+                 const city = widget.querySelector("#location-input").value.trim();
+                 if (city) {
+                     getWeatherByCity(city);
+                 } else {
+                     alert("Моля, въведете валидно местоположение!");
+                 }
+             });
+
+             widget.querySelector("#location-input").addEventListener("keydown", (e) => {
+                 if (e.key === "Enter") {
+                     widget.querySelector("#check-weather").click();
+                 }
+             });
+
+             // ===== Влачене с мишка =====
+             widget.addEventListener("mousedown", (e) => {
+                 if (e.target.closest("button") || e.target.tagName === "INPUT") return;
+                 isDragging = true;
+                 widgetUserMoved = true;
+                 const rect = widget.getBoundingClientRect();
+                 dragOffsetX = e.clientX - rect.left;
+                 dragOffsetY = e.clientY - rect.top;
+                 widget.style.cursor = "grabbing";
+                 widget.style.transform = "none";
+                 widget.style.bottom = "auto"; // махаме котвата, за да не се разтегли панелът при местене
+                 e.preventDefault();
+             });
+
+             document.addEventListener("mousemove", (e) => {
+                 if (!isDragging) return;
+                 widget.style.left = (e.clientX - dragOffsetX) + "px";
+                 widget.style.top = (e.clientY - dragOffsetY) + "px";
+             });
+
+             document.addEventListener("mouseup", () => {
+                 if (isDragging) {
+                     isDragging = false;
+                     widget.style.cursor = "move";
+                 }
+             });
+
+             // ===== Влачене на докосване =====
+             widget.addEventListener("touchstart", (e) => {
+                 if (e.target.closest("button") || e.target.tagName === "INPUT") return;
+                 const touch = e.touches[0];
+                 if (!touch) return;
+                 const rect = widget.getBoundingClientRect();
+                 touchOffsetX = touch.clientX - rect.left;
+                 touchOffsetY = touch.clientY - rect.top;
+                 isTouchDragging = true;
+                 widgetUserMoved = true;
+                 widget.style.transform = "none";
+                 widget.style.bottom = "auto"; // махаме котвата, за да не се разтегли панелът при местене
+             }, { passive: true });
+
+             document.addEventListener("touchmove", (e) => {
+                 if (!isTouchDragging) return;
+                 const touch = e.touches[0];
+                 if (!touch) return;
+                 widget.style.left = (touch.clientX - touchOffsetX) + "px";
+                 widget.style.top = (touch.clientY - touchOffsetY) + "px";
+                 e.preventDefault();
+             }, { passive: false });
+
+             document.addEventListener("touchend", () => {
+                 if (isTouchDragging) {
+                     isTouchDragging = false;
+                     touchOffsetX = 0;
+                     touchOffsetY = 0;
+                 }
+             }, { passive: true });
+
+             widget.ondragstart = () => false;
+         }
+
+         function showWeather() {
+             if (!widget) createWeatherWidget();
+             widget.style.display = "block";
+             if (!widgetUserMoved) positionWidget(); // винаги се отваря над бутона, ако не е местена ръчно
+             weatherBtn.classList.add("active");
+             weatherBtn.title = "Скрий времето";
+
+             // Първо зареждане – чак сега пита за локация и пуска обновяването
+             if (!weatherStarted) {
+                 weatherStarted = true;
+                 getLocation();
+                 weatherTimer = setInterval(() => {
+                     if (isWeatherVisible()) fetchWeather(lastQuery.lat, lastQuery.lon, lastQuery.name);
+                 }, 15 * 60 * 1000);
+             }
+         }
+
+         function hideWeather() {
+             if (widget) widget.style.display = "none";
+             weatherBtn.classList.remove("active");
+             weatherBtn.title = "Покажи времето";
+         }
+
+         // ☀️ бутонът: отваря / затваря панела
+         weatherBtn.addEventListener("click", () => {
+             if (isWeatherVisible()) {
+                 hideWeather();
+             } else {
+                 showWeather();
+             }
+         });
+
+         // ESC скрива панела
+         document.addEventListener("keydown", (e) => {
+             if (e.key === "Escape" && isWeatherVisible()) {
+                 hideWeather();
+             }
+         });
+
+         // ===== Зареждане на времето от Open-Meteo (както уиджета на vggbg.com) =====
+         async function fetchWeather(lat, lon, cityName) {
+             try {
+                 const response = await fetch(WEATHER_API +
+                     '?latitude=' + lat + '&longitude=' + lon +
+                     '&current=temperature_2m,apparent_temperature,weather_code,is_day&timezone=auto');
+                 if (!response.ok) throw new Error("Неуспешно зареждане");
+                 const data = await response.json();
+                 const c = data.current;
+
+                 lastQuery.lat = lat;
+                 lastQuery.lon = lon;
+                 lastQuery.name = cityName;
+
+                 widget.querySelector("#city").innerText = cityName;
+                 widget.querySelector("#temperature").innerHTML =
+                     `В момента е: <strong style="color: #222;">${c.temperature_2m.toFixed(1)}°C</strong> &nbsp; &nbsp; Чувство: <strong style="color: #222;">${c.apparent_temperature.toFixed(1)}°C</strong>`;
+                 widget.querySelector("#weather-animation").innerHTML = buildWeatherIcon(c.weather_code, c.is_day === 1);
+                 widget.querySelector("#weather-desc").innerText = weatherText(c.weather_code, c.is_day === 1);
+                 // Фонът следва показания град – точно като на vggbg.com
+                 if (window.setBgWeatherTheme) window.setBgWeatherTheme(c.weather_code);
+             } catch (error) {
+                 widget.querySelector("#city").innerText = "Грешка при зареждане!";
+                 console.error(error);
+             }
+         }
+
+         // Търсене на град – geocoding API-ят на Open-Meteo
+         async function getWeatherByCity(query) {
+             try {
+                 const response = await fetch(GEO_API + '?name=' + encodeURIComponent(query) + '&count=1&language=bg');
+                 const data = await response.json();
+                 if (!data.results || !data.results.length) throw new Error("Градът не е намерен.");
+                 const r = data.results[0];
+                 fetchWeather(r.latitude, r.longitude, r.name);
+             } catch (error) {
+                 widget.querySelector("#city").innerText = "Градът не е намерен!";
+                 console.error(error);
+             }
+         }
+
+         function getLocation() {
+             if (navigator.geolocation) {
+                 navigator.geolocation.getCurrentPosition(
+                     async (position) => {
+                         const lat = position.coords.latitude;
+                         const lon = position.coords.longitude;
+                         let cityName = 'Моята локация';
+                         try {
+                             // Обратно геокодиране за името на града – както в уиджета на vggbg.com
+                             const res  = await fetch(REVERSE_API + '?format=json&lat=' + lat + '&lon=' + lon + '&accept-language=bg');
+                             const data = await res.json();
+                             const a = data.address || {};
+                             const c = a.city || a.town || a.village || a.municipality || '';
+                             if (c) cityName = c;
+                         } catch (e) {}
+                         fetchWeather(lat, lon, cityName);
+                     },
+                     () => fetchWeather(defaultLat, defaultLon, 'София'),
+                     { timeout: 10000 }
+                 );
+             } else {
+                 fetchWeather(defaultLat, defaultLon, 'София');
+             }
+         }
+
+         window.addEventListener("resize", () => {
+             if (isWeatherVisible() && !widgetUserMoved && !isDragging && !isTouchDragging) {
+                 positionWidget();
+             }
+         });
+      </script>
+
+      <!-- ===== ФУНКЦИИ ЗА КОНТАКТНАТА ФОРМА И ЧАТ МОДАЛА ===== -->
+      <script type="text/javascript">
+         // Контактна форма (собствената форма, хоствана на Vercel)
+         function openContactModal() {
+             const modal = document.getElementById('contactModal');
+             const iframe = document.getElementById('contactIframe');
+             const loader = document.getElementById('contactLoader');
+
+             // Скелетът се показва всеки път, докато формата се зареди наново
+             loader.classList.remove('hidden');
+             iframe.classList.remove('loaded');
+
+             iframe.src = 'https://kf-gilt.vercel.app/';
+             modal.classList.add('active');
+             document.body.style.overflow = 'hidden';
+         }
+
+         document.getElementById('contactIframe').addEventListener('load', function() {
+             if (this.src === 'about:blank') return;
+             const loader = document.getElementById('contactLoader');
+             loader.classList.add('hidden');
+             this.classList.add('loaded');
+         });
+
+         function closeContactModal() {
+             const modal = document.getElementById('contactModal');
+             modal.classList.remove('active');
+             document.body.style.overflow = '';
+             const iframe = document.getElementById('contactIframe');
+             iframe.src = 'about:blank';
+             // Връщаме началната височина, за да не остане празно място при следващо отваряне
+             const wrap = document.querySelector('#contactModal .iframe-wrap');
+             if (wrap) wrap.style.height = '';
+         }
+
+         // Формата съобщава затваряне и точната си височина (без излишен скрол и празно място отдолу)
+         window.addEventListener('message', function(e) {
+             if (!e.data || typeof e.data.type !== 'string') return;
+             if (e.data.type === 'cfw:close') closeContactModal();
+             if (e.data.type === 'cfw:resize' && e.data.height) {
+                 const wrap = document.querySelector('#contactModal .iframe-wrap');
+                 if (wrap) wrap.style.height = (e.data.height + 20) + 'px';
+             }
+         });
+
+         // Чат модал
+         function openChatModal() {
+             const modal = document.getElementById('chatModal');
+             const iframe = document.getElementById('chatIframe');
+             iframe.src = 'https://vgg-bg.com/chat/?room=comments';
+             modal.classList.add('active');
+             document.body.style.overflow = 'hidden';
+         }
+
+         function closeChatModal() {
+             const modal = document.getElementById('chatModal');
+             modal.classList.remove('active');
+             document.body.style.overflow = '';
+             document.getElementById('chatIframe').src = 'about:blank';
+         }
+
+         // Затваряне при клик върху overlay
+         document.addEventListener('DOMContentLoaded', function() {
+             const contactModal = document.getElementById('contactModal');
+             const chatModal = document.getElementById('chatModal');
+             
+             if (contactModal) {
+                 contactModal.addEventListener('click', function(e) {
+                     if (e.target === this) closeContactModal();
+                 });
+             }
+             if (chatModal) {
+                 chatModal.addEventListener('click', function(e) {
+                     if (e.target === this) closeChatModal();
+                 });
+             }
+
+             // Бутон за фона
+             const toggleBgBtn = document.getElementById('toggleBgBtn');
+             const weatherBgDiv = document.getElementById('weather-bg');
+             let isBgActive = true;
+
+             toggleBgBtn.addEventListener('click', function() {
+                 if (isBgActive) {
+                     if (weatherBgDiv) weatherBgDiv.style.display = 'none';
+                     document.body.style.background = '#ffffff';
+                     isBgActive = false;
+                 } else {
+                     if (weatherBgDiv) weatherBgDiv.style.display = 'block';
+                     document.body.style.background = '';
+                     isBgActive = true;
+                 }
+             });
+         });
+
+         // Затваряне с ESC
+         document.addEventListener('keydown', function(e) {
+             if (e.key === 'Escape') {
+                 closeContactModal();
+                 closeChatModal();
+             }
+         });
+      </script>
+
+      <!-- ===== ДИНАМИЧЕН ФОН СПОРЕД ВРЕМЕТО ===== -->
+      <script>
+      (function() {
+        const WEATHER_API = 'https://api.open-meteo.com/v1/forecast';
+        const defaultLat  = 42.6975;  // София – същите координати като в myweather.js
+        const defaultLon  = 23.3242;
+        let widgetControls = false; // уиджетът поема управлението след първото си обновяване
+        let lastWidgetCode = null;
+
+        // Същото картиране WMO код -> тема, както в myweather.js
+        function getWeatherTheme(code) {
+          if (code <= 1)  return 'clear';
+          if (code <= 3)  return 'cloudy';
+          if (code <= 48) return 'fog';
+          if (code <= 67) return 'rain';
+          if (code <= 77) return 'snow';
+          return 'storm';
+        }
+
+        // Махаме всички theme-* класове от body и слагаме новия
+        const ALL_THEMES = ['theme-clear','theme-cloudy','theme-rain','theme-snow',
+                            'theme-storm','theme-fog','theme-default'];
+
+        function applyTheme(weatherCode) {
+          const themeKey = (typeof weatherCode === 'number') ? getWeatherTheme(weatherCode) : 'default';
+
+          ALL_THEMES.forEach(c => document.body.classList.remove(c));
+          document.body.classList.add('theme-' + themeKey);
+        }
+
+        // Уиджетът извиква това при всяко обновяване – фонът следва показания град,
+        // точно както на vggbg.com
+        window.setBgWeatherTheme = function(weatherCode) {
+          widgetControls = true;
+          lastWidgetCode = (typeof weatherCode === 'number') ? weatherCode : null;
+          applyTheme(lastWidgetCode);
+        };
+
+        async function fetchBgTheme(lat, lon) {
+          try {
+            const url = WEATHER_API +
+                '?latitude=' + lat + '&longitude=' + lon +
+                '&current=weather_code&timezone=auto';
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('weather fetch failed');
+            const data = await res.json();
+            const code = data?.current?.weather_code;
+            applyTheme(typeof code === 'number' ? code : null);
+          } catch (e) {
+            console.warn('Динамичният фон не успя да зареди времето:', e);
+            applyTheme(null);
+          }
+        }
+
+        // Резервен механизъм: темата е според времето на твоята локация,
+        // с резервни координати на София при отказ/грешка.
+        // Действа само докато уиджетът не поеме управлението.
+        function updateBgFromWeather() {
+          if (widgetControls) return;
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              (position) => fetchBgTheme(position.coords.latitude, position.coords.longitude),
+              () => fetchBgTheme(defaultLat, defaultLon),
+              { timeout: 8000, maximumAge: 600000 }
+            );
+          } else {
+            fetchBgTheme(defaultLat, defaultLon);
+          }
+        }
+
+        updateBgFromWeather();
+        setInterval(updateBgFromWeather, 15 * 60 * 1000);
+      })();
+      </script>
+
+      <div class="footer">
+         <a href="#" onclick="openContactModal(); return false;" style="color: #424242;">контактна форма</a>
+         | <span class="link-like" onclick="openChatModal();" style="color: #424242;">чат</span> |
+         <a href="https://t.me/+7_XRl0bzOYFlMWVk" style="color: #424242;" target="_blank">telegram</a> <br />
+         vgg-bg.com <a href="https://vgg-bg.com/neon.html" style="color: #424242;">✔️</a>
+         <script>
+            document.write(new Date().getFullYear());
+         </script>
+         <br />
+      </div>
+      
+      <script type="text/javascript">
+         var init = function () {
+             document.getElementById("user").value = "";
+             document.getElementById("pass").value = "";
+             document.getElementById("user").focus();
+         };
+         if (window.addEventListener) {
+             window.addEventListener("load", init, false);
+         } else if (document.addEventListener) {
+             document.addEventListener("load", init, false);
+         }
+      </script>
+      
+      <call-us-selector phonesystem-url="https://1246.3cx.cloud" party="LiveChat807843"></call-us-selector>
+      <script defer src="https://downloads-global.3cx.com/downloads/livechatandtalk/v1/callus.js" id="tcx-callus-js" charset="utf-8"></script>
+   </body>
+</html>
