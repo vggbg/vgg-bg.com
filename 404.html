@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="bg">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+      <title>Страницата не съществува Error 404</title>
+      <link href="https://fonts.googleapis.com/css2?family=Arsenal&display=swap" rel="stylesheet" />
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <!-- Iconify (нужен за X иконата на модалите, както на страницата „Контакт“) -->
+      <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+      <style>
+         * {
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+         }
+         body {
+         font-family: 'Arsenal', sans-serif;
+         margin: 0;
+         padding: 0;
+         overflow: hidden;
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+         align-items: center;
+         height: 100vh;
+         color: #1a1a2e;
+         position: relative;
+         text-align: center;
+         background: #f8f9fe;
+         }
+         #particles-js {
+         position: absolute;
+         width: 100%;
+         height: 100%;
+         z-index: -2;
+         }
+         .background {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: linear-gradient(135deg, #f0ecff 0%, #e8f4f8 30%, #fef9ef 60%, #f0ecff 100%);
+         animation: gentle-shift 12s ease-in-out infinite alternate;
+         z-index: -3;
+         opacity: 0.7;
+         }
+         @keyframes gentle-shift {
+         0% {
+         background-position: 0% 50%;
+         filter: brightness(1);
+         }
+         100% {
+         background-position: 100% 50%;
+         filter: brightness(1.05);
+         }
+         }
+
+         /* ===== БУТОН ЗА ИЗКЛЮЧВАНЕ НА ФОНА ===== */
+         #toggleBgBtn {
+            position: fixed;
+            bottom: 60px; /* Повдигнат над футъра */
+            left: 15px;
+            z-index: 1001;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: transform 0.2s, background 0.2s;
+         }
+         #toggleBgBtn:hover {
+            transform: scale(1.1);
+            background: #fff;
+         }
+
+         .text-container {
+         position: relative;
+         z-index: 1;
+         max-width: 900px;
+         padding: 35px 40px 40px 40px;
+         background-color: rgba(255, 255, 255, 0.88);
+         border-radius: 28px;
+         box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06), 0 5px 20px rgba(0, 0, 0, 0.03);
+         backdrop-filter: blur(8px);
+         border: 1px solid rgba(255, 255, 255, 0.8);
+         transition: box-shadow 0.4s ease;
+         }
+         .text-container:hover {
+         box-shadow: 0 20px 60px rgba(142, 68, 173, 0.08), 0 5px 20px rgba(0, 0, 0, 0.04);
+         }
+         .time-message {
+         font-size: 2.4rem;
+         font-weight: 400;
+         margin: 35px 0 28px 0;
+         position: relative;
+         letter-spacing: 0.3px;
+         color: #2d1b4e;
+         animation: glitch-text 5s infinite linear alternate-reverse;
+         line-height: 1.4;
+         padding: 0 20px;
+         min-height: 80px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         }
+         @keyframes glitch-text {
+         0%, 100% { transform: translate(0); opacity: 1; }
+         2% { transform: translate(-0.5px, 0.5px); }
+         4% { transform: translate(0.5px, -0.5px); }
+         6% { transform: translate(-0.5px, -0.5px); }
+         8% { transform: translate(0.5px, 0.5px); }
+         10% { transform: translate(-0.5px, 0.5px); }
+         12% { transform: translate(0.5px, -0.5px); }
+         14% { transform: translate(-0.5px, -0.5px); }
+         16% { transform: translate(0.5px, 0.5px); }
+         18% { transform: translate(-0.5px, 0.5px); }
+         }
+         .error-number {
+         font-size: 12rem;
+         font-weight: 700;
+         margin: 5px 0 0 0;
+         text-shadow: 0 2px 30px rgba(142, 68, 173, 0.12), 0 0 60px rgba(142, 68, 173, 0.05);
+         animation: pulse 2.5s ease-in-out infinite, float 7s ease-in-out infinite;
+         color: #2d1b4e;
+         position: relative;
+         display: inline-block;
+         line-height: 1;
+         }
+         @keyframes pulse {
+         0% { opacity: 0.85; transform: scale(1); }
+         50% { opacity: 1; transform: scale(1.03); }
+         100% { opacity: 0.85; transform: scale(1); }
+         }
+         @keyframes float {
+         0%, 100% { transform: translateY(0px) rotate(0deg); }
+         50% { transform: translateY(-14px) rotate(0.5deg); }
+         }
+         .interactive-dots {
+         display: flex;
+         justify-content: center;
+         margin: 35px 0 25px 0;
+         gap: 30px;
+         cursor: pointer;
+         }
+         .dot {
+         width: 38px;
+         height: 38px;
+         border-radius: 50%;
+         position: relative;
+         transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+         border: 2px solid rgba(255,255,255,0.6);
+         cursor: pointer;
+         }
+         .dot.purple { 
+         background: linear-gradient(135deg, #8e44ad, #a569bd); 
+         box-shadow: 0 4px 15px rgba(142, 68, 173, 0.25); 
+         }
+         .dot.red { 
+         background: linear-gradient(135deg, #e74c3c, #ec7063); 
+         box-shadow: 0 4px 15px rgba(231, 76, 60, 0.25); 
+         }
+         .dot.orange { 
+         background: linear-gradient(135deg, #f39c12, #f7b731); 
+         box-shadow: 0 4px 15px rgba(243, 156, 18, 0.25); 
+         }
+         .dot.cyan { 
+         background: linear-gradient(135deg, #0de6fc, #4ef0ff); 
+         box-shadow: 0 4px 15px rgba(13, 230, 252, 0.25); 
+         }
+         .dot:hover {
+         transform: scale(1.25) rotate(8deg);
+         box-shadow: 0 8px 30px;
+         }
+         .connected {
+         animation: connect 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+         }
+         @keyframes connect {
+         0% { transform: scale(1); }
+         30% { transform: scale(1.5) rotate(10deg); }
+         60% { transform: scale(0.9) rotate(-5deg); }
+         100% { transform: scale(1) rotate(0deg); }
+         }
+         /* ===== МОДАЛ ЗА КОНТАКТНА ФОРМА И ЧАТ ===== */
+         .modal-overlay {
+         display: none;
+         position: fixed;
+         inset: 0;
+         background: rgba(0,0,0,0.35);
+         backdrop-filter: blur(4px);
+         -webkit-backdrop-filter: blur(4px);
+         justify-content: center;
+         align-items: center;
+         z-index: 9999;
+         padding: 16px;
+         }
+         .modal-overlay.active { display: flex; }
+         .modal {
+         position: relative; /* нужно за абсолютно позиционирания X бутон */
+         display: flex;
+         flex-direction: column;
+         background: #fff;
+         max-width: 520px;
+         width: 100%;
+         border-radius: 28px;
+         padding: 24px 24px 28px;
+         box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+         animation: modalFade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+         max-height: 92vh;
+         overflow: hidden; /* модалът не скролва → X бутонът никога не изчезва; скролва само съдържанието отвътре */
+         }
+         @keyframes modalFade {
+         from { opacity: 0; transform: scale(0.94) translateY(8px); }
+         to { opacity: 1; transform: scale(1) translateY(0); }
+         }
+         .modal.contact-modal {
+         max-width: 750px;
+         padding: 18px 22px 20px;
+         }
+         .contact-modal h2 { margin-bottom: 10px; padding-right: 44px; }
+         .modal h2 {
+         flex-shrink: 0; /* заглавието + X остават видими винаги */
+         font-size: 1.4rem;
+         font-weight: 600;
+         margin-bottom: 20px;
+         color: #1e2b37;
+         text-align: left;
+         font-family: 'Arsenal', sans-serif;
+         }
+         /* ===== БУТОН X (ЗАТВАРЯНЕ) ===== */
+         .modal-close {
+         position: absolute;
+         top: 14px;
+         right: 14px;
+         width: 36px;
+         height: 36px;
+         border-radius: 50%;
+         border: none;
+         background: #fafaf9;
+         color: #78716c;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         cursor: pointer;
+         transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+         z-index: 5;
+         padding: 0;
+         line-height: 0;
+         }
+         .modal-close iconify-icon {
+         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+         display: block;
+         }
+         .modal-close:hover {
+         background: #fee2e2;
+         color: #dc2626;
+         box-shadow: 0 2px 10px rgba(220, 38, 38, 0.15);
+         }
+         .modal-close:hover iconify-icon {
+         transform: rotate(90deg);
+         }
+         .modal-close:active {
+         transform: scale(0.94);
+         }
+         .modal-close:focus-visible {
+         outline: 2px solid #f59e0b;
+         outline-offset: 2px;
+         }
+         /* ===== LOADING SKELETON ЗА КОНТАКТНАТА ФОРМА ===== */
+         .iframe-wrap {
+         position: relative;
+         width: 100%;
+         height: 430px;
+         flex: 0 1 auto; /* свива се, ако височината на екрана не стига */
+         min-height: 0;
+         border-radius: 12px;
+         overflow: hidden;
+         background: #fafaf9;
+         }
+         .iframe-loader {
+         position: absolute;
+         inset: 0;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         gap: 14px;
+         background: #fafaf9;
+         z-index: 2;
+         transition: opacity 0.4s ease, visibility 0.4s ease;
+         color: #a8a29e;
+         font-size: 14px;
+         }
+         .iframe-loader.hidden {
+         opacity: 0;
+         visibility: hidden;
+         pointer-events: none;
+         }
+         .spinner {
+         width: 38px;
+         height: 38px;
+         border: 3px solid #fde68a;
+         border-top-color: #f59e0b;
+         border-radius: 50%;
+         animation: spin 0.8s linear infinite;
+         }
+         @keyframes spin { to { transform: rotate(360deg); } }
+         .iframe-wrap iframe {
+         width: 100%;
+         height: 100%;
+         border: none;
+         border-radius: 12px;
+         background: #fff;
+         display: block;
+         opacity: 0;
+         transition: opacity 0.5s ease 0.1s;
+         }
+         .iframe-wrap iframe.loaded { opacity: 1; }
+         /* ===== ЧАТ/КОМЕНТАРИ ЗОНА: 615px по подразбиране, свива се на ниски екрани ===== */
+         .chat-body {
+         width: 100%;
+         flex: 0 1 615px;
+         min-height: 0;
+         overflow: hidden;
+         border-radius: 12px;
+         line-height: 0;
+         background: #fff;
+         }
+         .chat-body iframe {
+         width: 100%;
+         height: 100%;
+         border: none;
+         display: block;
+         background: #fff;
+         }
+         .footer {
+         position: fixed;
+         left: 0;
+         bottom: 0;
+         width: 100%;
+         height: 44px;
+         background: rgba(255, 255, 255, 0.9);
+         font-family: "Arsenal", sans-serif;
+         font-size: 14px;
+         color: #2d1b4e;
+         text-align: center;
+         padding-top: 13px;
+         border-top: 1px solid rgba(0, 0, 0, 0.05);
+         z-index: 10;
+         backdrop-filter: blur(10px);
+         -webkit-backdrop-filter: blur(10px);
+         }
+         .footer a, .footer span.link-like {
+         color: #2d1b4e;
+         text-decoration: none;
+         margin: 0 18px;
+         transition: all 0.3s ease;
+         position: relative;
+         font-weight: 500;
+         opacity: 0.8;
+         cursor: pointer;
+         }
+         .footer a:hover, .footer span.link-like:hover {
+         color: #8e44ad;
+         opacity: 1;
+         text-shadow: 0 0 20px rgba(142, 68, 173, 0.15);
+         }
+         .footer a::after, .footer span.link-like::after {
+         content: '';
+         position: absolute;
+         width: 0;
+         height: 2px;
+         bottom: -4px;
+         left: 0;
+         background: linear-gradient(90deg, #8e44ad, #a569bd);
+         transition: width 0.35s ease;
+         }
+         .footer a:hover::after, .footer span.link-like:hover::after {
+         width: 100%;
+         }
+         .easter-egg-activated .text-container {
+         animation: rainbow-border 2s infinite;
+         }
+         @keyframes rainbow-border {
+         0% { box-shadow: 0 0 50px rgba(255, 0, 255, 0.15); }
+         25% { box-shadow: 0 0 50px rgba(0, 255, 255, 0.15); }
+         50% { box-shadow: 0 0 50px rgba(255, 153, 0, 0.15); }
+         75% { box-shadow: 0 0 50px rgba(142, 68, 173, 0.15); }
+         100% { box-shadow: 0 0 50px rgba(255, 0, 255, 0.15); }
+         }
+         #interactive-message {
+         transition: all 0.4s ease;
+         font-weight: 400;
+         }
+         @media (max-width: 768px) {
+         .error-number { font-size: 8rem; }
+         .time-message { 
+         font-size: 1.8rem; 
+         min-height: 60px;
+         padding: 0 15px;
+         }
+         .text-container { 
+         max-width: 94%; 
+         padding: 25px 20px 30px 20px;
+         margin: 0 10px;
+         }
+         .dot { width: 32px; height: 32px; }
+         .interactive-dots { gap: 22px; margin: 30px 0 20px 0; }
+         .footer { height: 52px; padding-top: 16px; font-size: 13px; }
+         .footer a, .footer span.link-like { display: inline-block; margin: 4px 12px; }
+         .modal.contact-modal {
+         max-width: 95%;
+         margin: 10px;
+         }
+         .iframe-wrap {
+         height: 500px;
+         }
+         .modal h2 {
+         font-size: 1.2rem;
+         }
+         .modal-close {
+         top: 10px;
+         right: 10px;
+         width: 32px;
+         height: 32px;
+         }
+         }
+         @media (max-width: 480px) {
+         .error-number { font-size: 5.5rem; }
+         .time-message { 
+         font-size: 1.4rem; 
+         min-height: 50px;
+         padding: 0 10px;
+         line-height: 1.3;
+         }
+         .text-container { 
+         max-width: 96%; 
+         padding: 20px 15px 25px 15px;
+         margin: 0 8px;
+         border-radius: 20px;
+         }
+         .interactive-dots { gap: 16px; margin: 25px 0 18px 0; }
+         .dot { width: 28px; height: 28px; }
+         .footer a, .footer span.link-like { margin: 3px 8px; font-size: 12px; }
+         .iframe-wrap {
+         height: 400px;
+         }
+         }
+         @media (max-width: 360px) {
+         .time-message { 
+         font-size: 1.2rem; 
+         min-height: 42px;
+         }
+         .error-number { font-size: 4.5rem; }
+         .text-container { padding: 16px 12px 20px 12px; }
+         .dot { width: 24px; height: 24px; }
+         .interactive-dots { gap: 12px; }
+         }
+      </style>
+   <script data-cfasync="false" nonce="c31174a7-5275-453d-853d-79469fd30dfa">try{(function(w,d){!function(kP,kQ,kR,kS){if(kP.zaraz)console.error("zaraz is loaded twice");else{kP[kR]=kP[kR]||{};kP[kR].executed=[];kP.zaraz={deferred:[],listeners:[]};kP.zaraz._v="20";kP.zaraz._n="c31174a7-5275-453d-853d-79469fd30dfa";kP.zaraz.q=[];kP.zaraz._f=function(kT){return async function(){var kU=Array.prototype.slice.call(arguments);kP.zaraz.q.push({m:kT,a:kU})}};for(const kV of["track","set","debug"])kP.zaraz[kV]=kP.zaraz._f(kV);kP.zaraz.init=()=>{var kW=kQ.getElementsByTagName(kS)[0],kX=kQ.createElement(kS),kY=kQ.getElementsByTagName("title")[0];kY&&(kP[kR].t=kQ.getElementsByTagName("title")[0].text);kP[kR].x=Math.random();kP[kR].w=kP.screen.width;kP[kR].h=kP.screen.height;kP[kR].j=kP.innerHeight;kP[kR].e=kP.innerWidth;kP[kR].l=kP.location.href;kP[kR].r=kQ.referrer;kP[kR].k=kP.screen.colorDepth;kP[kR].n=kQ.characterSet;kP[kR].o=(new Date).getTimezoneOffset();if(kP.dataLayer)for(const kZ of Object.entries(Object.entries(dataLayer).reduce((k$,la)=>({...k$[1],...la[1]}),{})))zaraz.set(kZ[0],kZ[1],{scope:"page"});kP[kR].q=[];for(;kP.zaraz.q.length;){const lb=kP.zaraz.q.shift();kP[kR].q.push(lb)}kX.defer=!0;for(const lc of[localStorage,sessionStorage])Object.keys(lc||{}).filter(le=>le.startsWith("_zaraz_")).forEach(ld=>{try{kP[kR]["z_"+ld.slice(7)]=JSON.parse(lc.getItem(ld))}catch{kP[kR]["z_"+ld.slice(7)]=lc.getItem(ld)}});kX.referrerPolicy="origin";kX.src="/cdn-cgi/zaraz/s.js?z="+btoa(encodeURIComponent(JSON.stringify(kP[kR])));kW.parentNode.insertBefore(kX,kW)};["complete","interactive"].includes(kQ.readyState)?zaraz.init():kP.addEventListener("DOMContentLoaded",zaraz.init)}}(w,d,"zarazData","script");window.zaraz._p=async kH=>new Promise(kI=>{if(kH){kH.e&&kH.e.forEach(kJ=>{try{const kK=d.querySelector("script[nonce]"),kL=kK?.nonce||kK?.getAttribute("nonce"),kM=d.createElement("script");kL&&(kM.nonce=kL);kM.innerHTML=kJ;kM.onload=()=>{d.head.removeChild(kM)};d.head.appendChild(kM)}catch(kN){console.error(`Error executing script: ${kJ}\n`,kN)}});Promise.allSettled((kH.f||[]).map(kO=>fetch(kO[0],kO[1])))}kI()});zaraz._p({"e":["(function(w,d){})(window,document)"]});})(window,document)}catch(e){throw fetch("/cdn-cgi/zaraz/t"),e;};</script></head>
+   <body>
+      <!-- ===== БУТОН ЗА ФОН ===== -->
+      <button id="toggleBgBtn" title="Включи/Изключи фоновия ефект">⚒️</button>
+
+      <div id="particles-js"></div>
+      <div class="background"></div>
+      
+      <!-- ===== МОДАЛ ЗА КОНТАКТНА ФОРМА ===== -->
+      <div class="modal-overlay" id="contactModal">
+         <div class="modal contact-modal">
+            <button class="modal-close" onclick="closeContactModal()" aria-label="Затвори" title="Затвори">
+               <iconify-icon icon="lucide:x" width="18" height="18"></iconify-icon>
+            </button>
+            <h2>Формуляр за Контакт</h2>
+            <!-- Собствената форма (Vercel). Началната височина е 430px; при зареждане формата сама
+                 изпраща точната си височина (cfw:resize) и iframe зоната се преоразмерява –
+                 без излишно празно място отдолу. -->
+            <div class="iframe-wrap">
+               <div class="iframe-loader" id="contactLoader">
+                  <div class="spinner"></div>
+                  <span>Зареждане на формуляра…</span>
+               </div>
+               <iframe id="contactIframe" src="about:blank" title="Формуляр за контакт"></iframe>
+            </div>
+         </div>
+      </div>
+
+      <!-- ===== МОДАЛ ЗА ЧАТ (НОВ) ===== -->
+      <div class="modal-overlay" id="chatModal">
+         <div class="modal contact-modal">
+            <button class="modal-close" onclick="closeChatModal()" aria-label="Затвори" title="Затвори">
+               <iconify-icon icon="lucide:x" width="18" height="18"></iconify-icon>
+            </button>
+            <h2 style="margin-bottom: 0px; padding-right: 44px;">Чат</h2>
+            
+            <div class="chat-body">
+                <iframe id="chatIframe" src="about:blank" title="Чат" allow="clipboard-write"></iframe>
+            </div>
+            
+
+         </div>
+      </div>
+      
+      <div class="text-container">
+         <div class="error-number">404</div>
+         <div class="time-message" id="time-message"></div>
+         <div class="interactive-dots" id="interactive-dots">
+            <div class="dot purple" data-color="purple"></div>
+            <div class="dot red" data-color="red"></div>
+            <div class="dot orange" data-color="orange"></div>
+            <div class="dot cyan" data-color="cyan"></div>
+         </div>
+         <div id="interactive-message" style="margin-top: 20px; font-size: 1.2rem; opacity: 0.85; min-height: 30px; color: #4a4a6a;">
+            <!-- Инструкция за точките -->
+         </div>
+      </div>
+      
+      <div class="footer">
+         <a href="#" onclick="openContactModal(); return false;">
+            <i class="fas fa-envelope"></i> контактна форма
+         </a>
+         | 
+         <span class="link-like" onclick="openChatModal();">
+            <i class="fas fa-comments"></i> чат
+         </span> 
+         | 
+         <a href="https://t.me/+7_XRl0bzOYFlMWVk" target="_blank">
+            <i class="fab fa-telegram"></i> telegram
+         </a>
+      </div>
+      
+      <!-- ===== ФУНКЦИИ ЗА КОНТАКТНАТА ФОРМА И ЧАТ МОДАЛА ===== -->
+      <script type="text/javascript">
+         // Контактна форма (собствената форма, хоствана на Vercel)
+         function openContactModal() {
+             const modal = document.getElementById('contactModal');
+             const iframe = document.getElementById('contactIframe');
+             const loader = document.getElementById('contactLoader');
+
+             // Скелетът се показва всеки път, докато формата се зареди наново
+             loader.classList.remove('hidden');
+             iframe.classList.remove('loaded');
+
+             iframe.src = 'https://kf-gilt.vercel.app/';
+             modal.classList.add('active');
+             document.body.style.overflow = 'hidden';
+         }
+
+         document.getElementById('contactIframe').addEventListener('load', function() {
+             if (this.src === 'about:blank') return;
+             const loader = document.getElementById('contactLoader');
+             loader.classList.add('hidden');
+             this.classList.add('loaded');
+         });
+
+         function closeContactModal() {
+             const modal = document.getElementById('contactModal');
+             modal.classList.remove('active');
+             document.body.style.overflow = '';
+             const iframe = document.getElementById('contactIframe');
+             iframe.src = 'about:blank';
+             // Връщаме началната височина, за да не остане празно място при следващо отваряне
+             const wrap = document.querySelector('#contactModal .iframe-wrap');
+             if (wrap) wrap.style.height = '';
+         }
+
+         // Формата съобщава затваряне и точната си височина (без излишен скрол и празно място отдолу)
+         window.addEventListener('message', function(e) {
+             if (!e.data || typeof e.data.type !== 'string') return;
+             if (e.data.type === 'cfw:close') closeContactModal();
+             if (e.data.type === 'cfw:resize' && e.data.height) {
+                 const wrap = document.querySelector('#contactModal .iframe-wrap');
+                 if (wrap) wrap.style.height = (e.data.height + 20) + 'px';
+             }
+         });
+
+         // Чат модал
+         function openChatModal() {
+             const modal = document.getElementById('chatModal');
+             const iframe = document.getElementById('chatIframe');
+             iframe.src = 'https://vggbg.com/chat/?room=comments';
+             modal.classList.add('active');
+             document.body.style.overflow = 'hidden';
+         }
+
+         function closeChatModal() {
+             const modal = document.getElementById('chatModal');
+             modal.classList.remove('active');
+             document.body.style.overflow = '';
+             document.getElementById('chatIframe').src = 'about:blank';
+         }
+
+         // Затваряне при клик върху overlay
+         document.addEventListener('DOMContentLoaded', function() {
+             const contactModal = document.getElementById('contactModal');
+             const chatModal = document.getElementById('chatModal');
+             
+             if (contactModal) {
+                 contactModal.addEventListener('click', function(e) {
+                     if (e.target === this) closeContactModal();
+                 });
+             }
+             if (chatModal) {
+                 chatModal.addEventListener('click', function(e) {
+                     if (e.target === this) closeChatModal();
+                 });
+             }
+
+             // Бутон за фона
+             const toggleBgBtn = document.getElementById('toggleBgBtn');
+             const particlesDiv = document.getElementById('particles-js');
+             const bgDiv = document.querySelector('.background');
+             let isBgActive = true;
+
+             toggleBgBtn.addEventListener('click', function() {
+                 if (isBgActive) {
+                     particlesDiv.style.display = 'none';
+                     bgDiv.style.display = 'none';
+                     document.body.style.background = '#ffffff';
+                     isBgActive = false;
+                 } else {
+                     particlesDiv.style.display = 'block';
+                     bgDiv.style.display = 'block';
+                     document.body.style.background = '';
+                     isBgActive = true;
+                 }
+             });
+         });
+
+         // Затваряне с ESC
+         document.addEventListener('keydown', function(e) {
+             if (e.key === 'Escape') {
+                 closeContactModal();
+                 closeChatModal();
+             }
+         });
+      </script>
+      
+      <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+      <script>
+         document.addEventListener('DOMContentLoaded', function() {
+             particlesJS("particles-js", {
+                 particles: {
+                     number: { value: 50, density: { enable: true, value_area: 800 } },
+                     color: { value: ["#8e44ad", "#e74c3c", "#f39c12", "#0de6fc", "#35aeff"] },
+                     shape: { type: "circle" },
+                     opacity: { value: 0.4, random: true },
+                     size: { value: 3, random: true },
+                     line_linked: {
+                         enable: true,
+                         distance: 150,
+                         color: "#8e44ad",
+                         opacity: 0.12,
+                         width: 1
+                     },
+                     move: {
+                         enable: true,
+                         speed: 1.5,
+                         direction: "none",
+                         random: true,
+                         straight: false,
+                         out_mode: "out",
+                         bounce: false
+                     }
+                 },
+                 interactivity: {
+                     detect_on: "canvas",
+                     events: {
+                         onhover: { enable: true, mode: "repulse" },
+                         onclick: { enable: true, mode: "push" }
+                     }
+                 },
+                 retina_detect: true
+             });
+         
+             setMessageByTime();
+             setupInteractiveDots();
+             // Великденското яйце е ПРЕМАХНАТО
+         });
+         
+         function setMessageByTime() {
+             const hour = new Date().getHours();
+             const messageElement = document.getElementById('time-message');
+             
+             const userLang = navigator.language || navigator.userLanguage;
+             const langCode = userLang.substring(0, 2).toLowerCase();
+             const isChinese = userLang.includes('zh') || langCode === 'zh';
+             
+             let currentLang = 'en';
+             if (langCode === 'bg') currentLang = 'bg';
+             else if (langCode === 'ru') currentLang = 'ru';
+             else if (isChinese) currentLang = 'zh';
+             
+             const timeMessages = {
+                 bg: {
+                     night: "🌙 Дори в полумрака не можем да намерим търсената страница...",
+                     morning: "☕ Страницата все още не е пила кафе...",
+                     afternoon: "🔍 Страницата изчезна в мрежата...",
+                     evening: "🌟 Дори звездите не могат да открият търсената страница..."
+                 },
+                 en: {
+                     night: "🌙 Even in the darkness we can't find the page you're looking for...",
+                     morning: "☕ The page hasn't had coffee yet...",
+                     afternoon: "🔍 The page vanished into the network...",
+                     evening: "🌟 Even the stars can't locate the page you're looking for..."
+                 },
+                 ru: {
+                     night: "🌙 Даже в темноте мы не можем найти искомую страницу...",
+                     morning: "☕ Страница ещё не пила кофе...",
+                     afternoon: "🔍 Страница исчезла в сети...",
+                     evening: "🌟 Даже звёзды не могут найти искомую страницу..."
+                 },
+                 zh: {
+                     night: "🌙 即使在黑暗中我们也找不到您要找的页面...",
+                     morning: "☕ 页面还没喝咖啡...",
+                     afternoon: "🔍 页面消失在网络中...",
+                     evening: "🌟 连星星都找不到您要找的页面..."
+                 }
+             };
+             
+             let timeOfDay = 'afternoon';
+             
+             if (hour >= 0 && hour < 6) timeOfDay = 'night';
+             else if (hour >= 6 && hour < 12) timeOfDay = 'morning';
+             else if (hour >= 12 && hour < 18) timeOfDay = 'afternoon';
+             else timeOfDay = 'evening';
+             
+             messageElement.textContent = timeMessages[currentLang][timeOfDay];
+         }
+         
+         function setupInteractiveDots() {
+             const dots = document.querySelectorAll('.dot');
+             const messageElement = document.getElementById('interactive-message');
+             let connectedCount = 0;
+             
+             const userLang = navigator.language || navigator.userLanguage;
+             const langCode = userLang.substring(0, 2).toLowerCase();
+             const isChinese = userLang.includes('zh') || langCode === 'zh';
+             
+             let currentLang = 'en';
+             if (langCode === 'bg') currentLang = 'bg';
+             else if (langCode === 'ru') currentLang = 'ru';
+             else if (isChinese) currentLang = 'zh';
+             
+             const interactiveMessages = {
+                 bg: {
+                     start: "🌸 Цъкни върху точките, за да ги свържеш",
+                     progress1: "✨ Продължавай! Свържи всички точки...",
+                     progress2: "🌟 Още една... почти готово!",
+                     progress3: "🎯 Последна точка! Цъкни!",
+                     complete: "✅ Всички точки са свързани! Но страницата все още липсва..."
+                 },
+                 en: {
+                     start: "🌸 Click on the dots to connect them",
+                     progress1: "✨ Keep going! Connect all dots...",
+                     progress2: "🌟 One more... almost there!",
+                     progress3: "🎯 Last dot! Click it!",
+                     complete: "✅ All dots connected! But the page is still missing..."
+                 },
+                 ru: {
+                     start: "🌸 Нажмите на точки, чтобы соединить их",
+                     progress1: "✨ Продолжайте! Соедините все точки...",
+                     progress2: "🌟 Еще одна... почти готово!",
+                     progress3: "🎯 Последняя точка! Нажмите!",
+                     complete: "✅ Все точки соединены! Но страница всё ещё отсутствует..."
+                 },
+                 zh: {
+                     start: "🌸 点击圆点以连接它们",
+                     progress1: "✨ 继续！连接所有圆点...",
+                     progress2: "🌟 还有一个... 快完成了！",
+                     progress3: "🎯 最后一个点！点击它！",
+                     complete: "✅ 所有圆点已连接！但页面仍然丢失..."
+                 }
+             };
+             
+             messageElement.textContent = interactiveMessages[currentLang].start;
+             
+             dots.forEach(dot => {
+                 dot.addEventListener('click', function() {
+                     if (!this.classList.contains('connected')) {
+                         this.classList.add('connected');
+                         connectedCount++;
+                         
+                         const color = this.getAttribute('data-color');
+                         this.style.boxShadow = `0 0 40px ${getColorHex(color)}, 0 0 80px ${getColorHex(color)}40`;
+                         
+                         if (connectedCount === 1) {
+                             messageElement.textContent = interactiveMessages[currentLang].progress1;
+                             messageElement.style.color = getColorHex(color);
+                         } else if (connectedCount === 2) {
+                             messageElement.textContent = interactiveMessages[currentLang].progress2;
+                             messageElement.style.color = '#f39c12';
+                         } else if (connectedCount === 3) {
+                             messageElement.textContent = interactiveMessages[currentLang].progress3;
+                             messageElement.style.color = '#e74c3c';
+                         } else if (connectedCount === 4) {
+                             messageElement.textContent = interactiveMessages[currentLang].complete;
+                             messageElement.style.color = '#8e44ad';
+                             messageElement.style.textShadow = '0 0 20px rgba(142, 68, 173, 0.15)';
+                             
+                             setTimeout(() => {
+                                 document.querySelector('.text-container').style.animation = 'rainbow-border 1s 3';
+                             }, 300);
+                         }
+                     }
+                 });
+             });
+             
+             function getColorHex(colorName) {
+                 const colors = {
+                     purple: '#8e44ad',
+                     red: '#e74c3c',
+                     orange: '#f39c12',
+                     cyan: '#0de6fc'
+                 };
+                 return colors[colorName] || '#4a4a6a';
+             }
+         }
+         
+         // Функцията setupEasterEgg() е ПРЕМАХНАТА
+      </script>
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9a7c6429ef01c9c4","version":"2025.9.1","r":1,"token":"27c14415f8664bc399250fac7f8899ea","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}}}' crossorigin="anonymous"></script>
+      
+      <call-us-selector phonesystem-url="https://1246.3cx.cloud" party="LiveChat807843"></call-us-selector>
+      <script defer src="https://downloads-global.3cx.com/downloads/livechatandtalk/v1/callus.js" id="tcx-callus-js" charset="utf-8"></script>
+   </body>
+</html>
