@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>vgg-bg.com e-mail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css?family=Arsenal&amp;subset=latin,cyrillic-ext" rel="stylesheet" type="text/css" />
+    <link href="https://db.onlinewebfonts.com/c/0141df8c3436a6c3eb8be69855e1ec0d?family=Maiandra+GD" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        body {
+            font-family: 'Arsenal', sans-serif;
+            color: #424242;
+            font-size: 100.01%;
+            text-align: center;
+            padding-top: 2em;
+        }
+        #redirect-message {
+            display: none;
+            margin-top: 1.5em;
+        }
+        #redirect-message a {
+            color: #1a73e8;
+        }
+    </style>
+</head>
+<body>
+    <noscript>
+        <p id="redirect-message" style="display:block;">
+            Автоматичното пренасочване е неуспешно - <a href="https://mail.vgg-bg.com/sso/login/">натиснете тук</a>
+        </p>
+    </noscript>
+
+    <div id="redirect-message">
+        Автоматичното пренасочване е неуспешно - <a href="https://mail.vgg-bg.com/sso/login/">натиснете тук</a>
+    </div>
+
+    <script>
+        (function () {
+            var target = "https://mail.vgg-bg.com/sso/login/";
+            var messageEl = document.getElementById("redirect-message");
+            var redirected = false;
+
+            try {
+                window.location.replace(target);
+                redirected = true;
+            } catch (e) {
+                redirected = false;
+            }
+
+            setTimeout(function () {
+                if (!redirected || document.visibilityState === "visible") {
+                    messageEl.style.display = "block";
+                }
+            }, 1500);
+        })();
+    </script>
+</body>
+</html>
