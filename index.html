@@ -865,24 +865,25 @@
          </div>
       </div>
       <div class="login-container">
-         <form action="https://mail.vgg-bg.com/webmail/?_task=mail&_mbox=INBOX" method="post">
-            <input name="login_theme" type="hidden" value="cpanel" />
+         <!-- Mailu SSO вход: POST към /sso/login?url=/webmail/ с полета email + pw (скрит pwned).
+              След успешен вход Mailu пуска потребителя директно в уебмейла (Roundcube, INBOX). -->
+         <form action="https://mail.vgg-bg.com/sso/login?url=/webmail/" method="post">
+            <input name="pwned" type="hidden" value="-1" />
             <table class="login" border="0" cellspacing="0" cellpadding="0">
                <tbody style="text-align: left;">
                   <tr>
                      <td class="login_lines"><span class="email-label">имейл:</span><span class="red-star">*</span></td>
-                     <td class="login_lines"><input id="user" name="user" size="24" type="text" tabindex="1" /></td>
+                     <td class="login_lines"><input id="user" name="email" size="24" type="text" tabindex="1" autocomplete="username" required /></td>
                   </tr>
                   <tr class="row2">
                      <td class="login_lines"><span class="password-label">парола:</span><span class="red-star">*</span></td>
-                     <td class="login_lines"><input id="pass" name="pass" size="24" type="password" tabindex="2" /></td>
+                     <td class="login_lines"><input id="pass" name="pw" size="24" type="password" tabindex="2" autocomplete="current-password" required /></td>
                   </tr>
                   <tr>
-                     <td style="text-align: center;" colspan="2"><input id="login" class="input-button" type="submit" value="вход" tabindex="3" /></td>
+                     <td style="text-align: center;" colspan="2"><input id="login" class="input-button" type="submit" name="submitAdmin" value="вход" tabindex="3" /></td>
                   </tr>
                </tbody>
             </table>
-            <input name="goto_uri" type="hidden" value="/?login_theme=cpanel" />
          </form>
       </div>
       
