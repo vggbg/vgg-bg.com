@@ -1498,7 +1498,8 @@
          var init = function () {
              document.getElementById("user").value = "";
              document.getElementById("pass").value = "";
-             document.getElementById("user").focus();
+             // без автоматичен фокус – той отваря падащия списък със запазени
+             // пароли на браузъра веднага при зареждане
          };
          if (window.addEventListener) {
              window.addEventListener("load", init, false);
