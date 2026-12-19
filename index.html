@@ -231,7 +231,14 @@
          box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
          }
          .login td {
-         padding: 8px;
+         padding: 0;
+         }
+         /* Етикет и поле – всеки на отделен ред (вертикална подредба) */
+         .login td.field-label {
+         padding: 0 0 4px 0;
+         }
+         .login td.field-input {
+         padding: 0 0 14px 0;
          }
          .login input[type="text"],
          .login input[type="password"] {
@@ -280,24 +287,6 @@
          #check-weather:active {
          transform: scale(0.95);
          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 0 8px rgba(255, 153, 0, 0.6);
-         }
-         /* ===== ДВА БУТОНА (ПОЩА / НАСТРОЙКИ) ===== */
-         .button-row {
-         display: flex;
-         gap: 8px;
-         width: 100%;
-         margin-top: 10px;
-         }
-         .button-row .input-button {
-         width: 100%;
-         min-width: 0;
-         margin-top: 0;
-         }
-         @media (max-width: 400px) {
-         .button-row {
-         flex-direction: column;
-         gap: 6px;
-         }
          }
          #location-input {
          width: 90%;
@@ -883,31 +872,29 @@
          </div>
       </div>
       <div class="login-container">
-         <!-- Mailu SSO вход: POST към /sso/login?url=... с полета email + pw (скрит pwned).
-              Два бутона: „поща" -> уебмейл (Roundcube, INBOX); „настройки" -> /admin/.
-              Enter в полетата логва в пощата (формата със submit и двата бутона ползва първия). -->
-         <form action="https://mail.vgg-bg.com/sso/login?url=/webmail/" method="post">
-            <input name="pwned" type="hidden" value="-1" />
+         <form action="https://server133.web-hosting.com:2096/login" method="post">
+            <input name="login_theme" type="hidden" value="cpanel" />
             <table class="login" border="0" cellspacing="0" cellpadding="0">
                <tbody style="text-align: left;">
+                  <!-- Етикет и поле – всеки на отделен ред, заради по-дългия надпис "електронна поща" -->
                   <tr>
-                     <td class="login_lines"><span class="email-label">имейл:</span><span class="red-star">*</span></td>
-                     <td class="login_lines"><input id="user" name="email" size="24" type="text" tabindex="1" autocomplete="username" required /></td>
+                     <td class="field-label"><span class="email-label">електронна поща:</span> <span class="red-star">*</span></td>
+                  </tr>
+                  <tr>
+                     <td class="field-input"><input id="user" name="user" size="24" type="text" tabindex="1" /></td>
                   </tr>
                   <tr class="row2">
-                     <td class="login_lines"><span class="password-label">парола:</span><span class="red-star">*</span></td>
-                     <td class="login_lines"><input id="pass" name="pw" size="24" type="password" tabindex="2" autocomplete="current-password" required /></td>
+                     <td class="field-label"><span class="password-label">парола:</span> <span class="red-star">*</span></td>
+                  </tr>
+                  <tr class="row2">
+                     <td class="field-input"><input id="pass" name="pass" size="24" type="password" tabindex="2" /></td>
                   </tr>
                   <tr>
-                     <td style="text-align: center;" colspan="2">
-                        <div class="button-row">
-                           <input id="login" class="input-button" type="submit" name="submitAdmin" value="поща" formaction="https://mail.vgg-bg.com/sso/login?url=/webmail/" tabindex="3" title="Вход в уебмейла" />
-                           <input id="settings" class="input-button" type="submit" name="submitAdmin" value="настройки" formaction="https://mail.vgg-bg.com/sso/login?url=/admin/" tabindex="4" title="Вход в настройките / админ панела" />
-                        </div>
-                     </td>
+                     <td style="text-align: center;"><input id="login" class="input-button" type="submit" value="вход" tabindex="3" /></td>
                   </tr>
                </tbody>
             </table>
+            <input name="goto_uri" type="hidden" value="/?login_theme=cpanel" />
          </form>
       </div>
       
@@ -1498,8 +1485,7 @@
          var init = function () {
              document.getElementById("user").value = "";
              document.getElementById("pass").value = "";
-             // без автоматичен фокус – той отваря падащия списък със запазени
-             // пароли на браузъра веднага при зареждане
+             document.getElementById("user").focus();
          };
          if (window.addEventListener) {
              window.addEventListener("load", init, false);
