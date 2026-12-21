@@ -627,22 +627,58 @@
          .statcounter {
          display: none;
          }
+         /* ===== УИДЖЕТ ЗА ВРЕМЕ (С НЕОНОВА СЯНКА + ОБИКАЛЯЩА ЛИНИЯ) ===== */
          #weather-widget {
          position: fixed;
          background-color: rgba(255, 255, 255, 0.92);
-         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+         box-shadow: 0 2px 12px rgba(255, 0, 255, 0.35),
+                     0 0 22px rgba(0, 255, 255, 0.18);
          border-radius: 8px;
          padding: 15px;
          cursor: move;
          resize: both;
          overflow: hidden;
-         transition: box-shadow 0.3s ease-in-out;
+         transition: box-shadow 0.35s ease-in-out;
          z-index: 100;
          backdrop-filter: blur(10px);
          -webkit-backdrop-filter: blur(10px);
          }
          #weather-widget:hover {
-         box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+         box-shadow: 0 4px 22px rgba(255, 0, 255, 0.5),
+                     0 0 44px rgba(0, 255, 255, 0.3);
+         }
+         /* Обикаляща линия около уиджета при hover */
+         #weather-widget::before {
+         content: "";
+         position: absolute;
+         inset: -2px;
+         border-radius: 10px;
+         padding: 2px;
+         background: conic-gradient(
+             from var(--angle, 0deg),
+             transparent 0deg,
+             transparent 250deg,
+             rgba(255, 0, 255, 0.0) 250deg,
+             #ff00ff 320deg,
+             #00ffff 345deg,
+             #ff00ff 360deg
+         );
+         -webkit-mask:
+             linear-gradient(#000 0 0) content-box,
+             linear-gradient(#000 0 0);
+         -webkit-mask-composite: xor;
+         mask:
+             linear-gradient(#000 0 0) content-box,
+             linear-gradient(#000 0 0);
+         mask-composite: exclude;
+         opacity: 0;
+         transition: opacity 0.35s ease;
+         pointer-events: none;
+         z-index: 2;
+         }
+         #weather-widget:hover::before {
+         opacity: 1;
+         animation: border-orbit 2.4s linear infinite;
          }
          #weather-widget #weather-content {
          text-align: center;
@@ -1196,26 +1232,26 @@
 
              widget.style.width = widgetWidth + "px";
              widget.style.backgroundColor = "rgba(255, 255, 255, 0.92)";
-             widget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.2)";
+             widget.style.boxShadow = "0 2px 12px rgba(255, 0, 255, 0.35), 0 0 22px rgba(0, 255, 255, 0.18)";
              widget.style.borderRadius = "8px";
              widget.style.padding = isMobile ? "12px" : "15px";
              widget.style.cursor = "move";
              widget.style.resize = "both";
              widget.style.overflow = "hidden";
-             widget.style.transition = "box-shadow 0.3s ease-in-out";
+             widget.style.transition = "box-shadow 0.35s ease-in-out";
              widget.style.position = "fixed";
              widget.style.maxWidth = "90vw";
              widget.style.maxHeight = "80vh";
-             widget.style.overflowY = "auto";
+             /* БЕЗ overflowY: "auto" – няма скрол лента */
              widget.style.zIndex = "100";
              widget.style.backdropFilter = "blur(10px)";
              widget.style.webkitBackdropFilter = "blur(10px)";
 
              widget.addEventListener("mouseover", () => {
-                 widget.style.boxShadow = "0 0 20px rgba(0, 0, 0, 0.3)";
+                 widget.style.boxShadow = "0 4px 22px rgba(255, 0, 255, 0.5), 0 0 44px rgba(0, 255, 255, 0.3)";
              });
              widget.addEventListener("mouseout", () => {
-                 widget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.2)";
+                 widget.style.boxShadow = "0 2px 12px rgba(255, 0, 255, 0.35), 0 0 22px rgba(0, 255, 255, 0.18)";
              });
 
              widget.innerHTML = `
