@@ -637,12 +637,14 @@
          box-shadow: 0 4px 22px rgba(255, 0, 255, 0.5),
                      0 0 44px rgba(0, 255, 255, 0.3);
          }
-         /* Обикаляща линия около уиджета при hover */
+         /* Обикаляща линия при hover – рисува се ВЪТРЕЕ в ръба (inset: 0), защото
+            overflow: hidden (нужен за ъгълчето за преоразмеряване) отрязва
+            всичко, което излиза извън кутията */
          #weather-widget::before {
          content: "";
          position: absolute;
-         inset: -2px;
-         border-radius: 10px;
+         inset: 0;
+         border-radius: 8px;
          padding: 2px;
          background: conic-gradient(
              from var(--angle, 0deg),
@@ -1237,10 +1239,10 @@
              widget.style.backdropFilter = "blur(10px)";
              widget.style.webkitBackdropFilter = "blur(10px)";
 
-             widget.addEventListener("mouseover", () => {
+             widget.addEventListener("mouseenter", () => {
                  widget.style.boxShadow = "0 4px 22px rgba(255, 0, 255, 0.5), 0 0 44px rgba(0, 255, 255, 0.3)";
              });
-             widget.addEventListener("mouseout", () => {
+             widget.addEventListener("mouseleave", () => {
                  widget.style.boxShadow = "0 2px 12px rgba(255, 0, 255, 0.35), 0 0 22px rgba(0, 255, 255, 0.18)";
              });
 
