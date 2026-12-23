@@ -315,9 +315,11 @@
          .login input[type="text"]:focus,
          .login input[type="password"]:focus {
          border-color: #ff00ff;
-         box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2), 0 0 15px rgba(255, 0, 255, 0.15);
          background: #ffffff;
          outline: none;
+         /* ВАРИАНТ А: само неоновата рамка – без отделна линия и без светлина,
+            за да не се смесват цветовете с другите ръбове */
+         box-shadow: none;
          }
          /* Поле за парола с око */
          .password-wrap {
@@ -425,9 +427,10 @@
          }
          #location-input:focus {
          border-color: #ff00ff;
-         box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2), 0 0 15px rgba(255, 0, 255, 0.15);
          background: #ffffff;
          outline: none;
+         /* ВАРИАНТ А: само неоновата рамка – като логин полетата */
+         box-shadow: none;
          }
          /* ===== МОДАЛ ЗА КОНТАКТНА ФОРМА И ЧАТ ===== */
          /* Ключово: тази страница няма глобален reset (* { box-sizing: border-box }),
