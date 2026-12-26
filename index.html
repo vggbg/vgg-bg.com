@@ -49,50 +49,22 @@
          filter: blur(75px);
          pointer-events: none;
          z-index: 0;
-         transition: background 2s ease;
+         transition: background 12s ease;
          }
          .blob-1 {
          width: 500px; height: 500px;
          background: var(--blob1);
          top: -10%; left: -5%;
-         animation: blob-float-1 30s ease-in-out infinite alternate;
          }
          .blob-2 {
          width: 400px; height: 400px;
          background: var(--blob2);
          top: 40%; right: -10%;
-         animation: blob-float-2 36s ease-in-out infinite alternate;
          }
          .blob-3 {
          width: 350px; height: 350px;
          background: var(--blob3);
          bottom: -5%; left: 30%;
-         animation: blob-float-3 33s ease-in-out infinite alternate;
-         }
-
-         @keyframes blob-float-1 {
-         0%   { transform: translate(0, 0); }
-         100% { transform: translate(35px, 25px); }
-         }
-         @keyframes blob-float-2 {
-         0%   { transform: translate(0, 0); }
-         100% { transform: translate(-30px, -35px); }
-         }
-         @keyframes blob-float-3 {
-         0%   { transform: translate(0, 0); }
-         100% { transform: translate(25px, -20px); }
-         }
-
-         /* Пестим ресурси, когато страницата не се вижда. */
-         body.page-hidden .blob {
-            animation-play-state: paused;
-         }
-
-         /* Уважаваме системната настройка за намалено движение. */
-         @media (prefers-reduced-motion: reduce) {
-            .blob {
-               animation: none;
-            }
          }
 
          /* ===== ТЕМИ (промяна на цветовете според времето) ===== */
