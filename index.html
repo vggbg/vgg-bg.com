@@ -25,11 +25,6 @@
       </script>
 
       <style>
-         /* ===== НЕОНОВА АНИМАЦИЯ ЗА WEBMAIL ===== */
-         @keyframes neon-pulse {
-         0% { filter: brightness(1); }
-         100% { filter: brightness(1.3); }
-         }
          /* ===== ДИНАМИЧЕН ФОН СПОРЕД ВРЕМЕТО (светли blob-ове, както на vggbg.com) ===== */
          :root {
          --blob1: rgba(245,158,11,0.18);
@@ -342,7 +337,7 @@
          .password-wrap input[type="text"] {
          padding-right: 38px; /* място за окото */
          }
-         /* ===== ОКО ЗА ПАРОЛАТА – МАЛКО И СВЕТЛО СИВО ===== */
+         /* ===== ОКО ЗА ПАРОЛАТА – ЛЕКО УВЕЛИЧЕНО ===== */
          .toggle-password {
          position: absolute;
          right: 8px;
@@ -358,13 +353,13 @@
          align-items: center;
          justify-content: center;
          color: #c4c4c4;          /* светло сиво – не крещи */
-         font-size: 8px;          /* ~2 пъти по-малко от 16px */
+         font-size: 11px;         /* леко увеличено за по-добра видимост */
          line-height: 1;
          opacity: 0.85;
          transition: color 0.2s ease, opacity 0.2s ease;
          }
          .toggle-password i {
-         font-size: 8px !important;  /* изрично за иконата */
+         font-size: 11px !important;  /* размер на самата икона */
          }
          .toggle-password:hover {
          color: #9a9a9a;          /* леко по-тъмно при hover, но пак меко */
@@ -1036,7 +1031,7 @@
       
       <!-- ===== ОСТАНАЛОТО СЪДЪРЖАНИЕ ===== -->
       <div class="logo-container">
-         <div style="font-family: 'Arsenal', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: bold; background: linear-gradient(135deg, #ff00ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.2); letter-spacing: 3px; animation: neon-pulse 3s ease-in-out infinite alternate;">
+         <div style="font-family: 'Arsenal', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: bold; background: linear-gradient(135deg, #ff00ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.2); letter-spacing: 3px;">
             Електронна Поща
          </div>
       </div>
