@@ -51,7 +51,7 @@
          .blob {
          position: fixed;
          border-radius: 50%;
-         filter: blur(100px);
+         filter: blur(75px);
          pointer-events: none;
          z-index: 0;
          transition: background 2s ease;
@@ -86,6 +86,18 @@
          @keyframes blob-float-3 {
          0%   { transform: translate(0, 0) scale(1); }
          100% { transform: translate(50px, -40px) scale(1.2); }
+         }
+
+         /* Пестим ресурси, когато страницата не се вижда. */
+         body.page-hidden .blob {
+            animation-play-state: paused;
+         }
+
+         /* Уважаваме системната настройка за намалено движение. */
+         @media (prefers-reduced-motion: reduce) {
+            .blob {
+               animation: none;
+            }
          }
 
          /* ===== ТЕМИ (промяна на цветовете според времето) ===== */
@@ -1681,5 +1693,10 @@
       
       <call-us-selector phonesystem-url="https://1246.3cx.cloud" party="LiveChat807843"></call-us-selector>
       <script defer src="https://downloads-global.3cx.com/downloads/livechatandtalk/v1/callus.js" id="tcx-callus-js" charset="utf-8"></script>
+      <script>
+         document.addEventListener("visibilitychange", function() {
+            document.body.classList.toggle("page-hidden", document.hidden);
+         });
+      </script>
    </body>
 </html>
