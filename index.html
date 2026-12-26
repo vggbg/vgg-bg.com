@@ -55,32 +55,32 @@
          width: 500px; height: 500px;
          background: var(--blob1);
          top: -10%; left: -5%;
-         animation: blob-float-1 18s ease-in-out infinite alternate;
+         animation: blob-float-1 30s ease-in-out infinite alternate;
          }
          .blob-2 {
          width: 400px; height: 400px;
          background: var(--blob2);
          top: 40%; right: -10%;
-         animation: blob-float-2 22s ease-in-out infinite alternate;
+         animation: blob-float-2 36s ease-in-out infinite alternate;
          }
          .blob-3 {
          width: 350px; height: 350px;
          background: var(--blob3);
          bottom: -5%; left: 30%;
-         animation: blob-float-3 20s ease-in-out infinite alternate;
+         animation: blob-float-3 33s ease-in-out infinite alternate;
          }
 
          @keyframes blob-float-1 {
-         0%   { transform: translate(0, 0) scale(1); }
-         100% { transform: translate(80px, 60px) scale(1.15); }
+         0%   { transform: translate(0, 0); }
+         100% { transform: translate(35px, 25px); }
          }
          @keyframes blob-float-2 {
-         0%   { transform: translate(0, 0) scale(1); }
-         100% { transform: translate(-60px, -80px) scale(1.1); }
+         0%   { transform: translate(0, 0); }
+         100% { transform: translate(-30px, -35px); }
          }
          @keyframes blob-float-3 {
-         0%   { transform: translate(0, 0) scale(1); }
-         100% { transform: translate(50px, -40px) scale(1.2); }
+         0%   { transform: translate(0, 0); }
+         100% { transform: translate(25px, -20px); }
          }
 
          /* Пестим ресурси, когато страницата не се вижда. */
